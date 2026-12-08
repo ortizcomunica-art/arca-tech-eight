@@ -11,19 +11,152 @@
   <style>
     body { -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, sans-serif; }
     .touch-btn { min-height: 48px; }
+
+    /* Fondo animado estilo circuito / red STEAM */
+    .bg-animated-grid {
+      background-color: #090d16;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(249, 115, 22, 0.16), transparent 40%),
+        radial-gradient(circle at 80% 75%, rgba(59, 130, 246, 0.18), transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      animation: gridDrift 25s linear infinite;
+    }
+    @keyframes gridDrift {
+      0% { background-position: 0 0, 0 0, 0 0, 0 0; }
+      100% { background-position: 0 0, 0 0, 36px 36px, 36px 36px; }
+    }
+
+    /* Partículas flotantes */
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(55px);
+      opacity: 0.45;
+      animation: floatOrb 9s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes floatOrb {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(-28px) scale(1.08); }
+    }
+
+    /* Animación barras de progreso */
+    .bar-fill { transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .shimmer-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      animation: shimmer 2.2s infinite;
+    }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 pb-24 md:pb-8">
 
-  <!-- PANTALLA DE LOGIN -->
-  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900">
-    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-8">
+  <!-- ===================================================================== -->
+  <!-- VISTA 1: ARENA PÚBLICA EN VIVO (RANKING INTERCURSOS SIN LOGIN)        -->
+  <!-- ===================================================================== -->
+  <div id="publicRankingScreen" class="min-h-screen bg-animated-grid text-white relative overflow-hidden">
+    <div class="orb w-72 h-72 bg-orange-500 top-10 -left-16"></div>
+    <div class="orb w-80 h-80 bg-blue-600 bottom-10 -right-16" style="animation-delay: -4s;"></div>
+
+    <!-- Barra Superior Pública -->
+    <header class="relative z-10 border-b border-white/10 bg-slate-950/60 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 bg-gradient-to-tr from-orange-500 to-amber-400 rounded-xl flex items-center justify-center text-slate-950 text-xl font-black shadow-lg shadow-orange-500/30">
+            <i class="fa-solid fa-recycle"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-extrabold text-lg tracking-tight">ARCA TECH <span class="text-orange-400">LIVE</span></h1>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> EN VIVO
+              </span>
+            </div>
+            <p class="text-xs text-slate-400">Eight Academy — Copa Intercursos de Reciclaje Tecnológico</p>
+          </div>
+        </div>
+
+        <button onclick="mostrarLogin()" class="px-4 py-2.5 bg-white/10 hover:bg-orange-500 text-white border border-white/15 rounded-xl text-xs font-bold transition flex items-center gap-2">
+          <i class="fa-solid fa-lock"></i> Acceso Gestores / Admin
+        </button>
+      </div>
+    </header>
+
+    <main class="relative z-10 max-w-6xl mx-auto px-4 py-8 space-y-8">
+      <!-- KPIs Globales de Impacto -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-5">
+          <p class="text-xs uppercase font-bold tracking-wider text-orange-400">Chatarra Electrónica Rescatada</p>
+          <p id="pubTotalKg" class="text-4xl font-black mt-1 text-white">0.0 kg</p>
+          <p class="text-xs text-slate-400 mt-1">Evitados de llegar a vertederos en Quito</p>
+        </div>
+        <div class="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-5">
+          <p class="text-xs uppercase font-bold tracking-wider text-blue-400">Equipos Procesados</p>
+          <p id="pubTotalEquipos" class="text-4xl font-black mt-1 text-white">0</p>
+          <p class="text-xs text-slate-400 mt-1">Transformados en piezas para robótica</p>
+        </div>
+        <div class="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-5">
+          <p class="text-xs uppercase font-bold tracking-wider text-emerald-400">Meta Retiro Recitec (40 kg)</p>
+          <p id="pubMetaPct" class="text-4xl font-black mt-1 text-white">0%</p>
+          <div class="w-full bg-white/10 h-2.5 rounded-full mt-2 overflow-hidden relative">
+            <div id="pubMetaBar" class="bg-gradient-to-r from-orange-500 to-emerald-400 h-2.5 rounded-full bar-fill shimmer-bar relative" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PODIO TOP 3 CURSOS -->
+      <div>
+        <h2 class="text-center text-sm font-bold uppercase tracking-widest text-slate-400 mb-6">
+          <i class="fa-solid fa-crown text-amber-400 mr-2"></i>Podio de Líderes Eight Academy
+        </h2>
+        <div id="podioTop3" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end max-w-4xl mx-auto">
+          <!-- Se llena dinámicamente -->
+        </div>
+      </div>
+
+      <!-- TABLA DE POSICIONES COMPLETA CON BARRAS ANIMADAS -->
+      <div class="bg-slate-900/70 backdrop-blur-md border border-white/10 rounded-3xl p-6 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <h3 class="font-bold text-lg text-white"><i class="fa-solid fa-ranking-star text-orange-400 mr-2"></i>Tabla General por Curso / Área</h3>
+          <span class="text-xs text-slate-400">Actualización automática en tiempo real</span>
+        </div>
+        <div id="pubRankingLista" class="space-y-4">
+          <p class="text-sm text-slate-400 text-center py-6">Cargando marcador en vivo...</p>
+        </div>
+      </div>
+
+      <!-- ÚLTIMAS DONACIONES EN VIVO -->
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-3">
+        <span class="px-3 py-1 bg-orange-500 text-slate-950 font-black text-xs rounded-lg uppercase shrink-0">Últimos ingresos</span>
+        <div id="pubUltimosIngresos" class="text-xs text-slate-300 flex flex-wrap gap-3">
+          Esperando registros...
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VISTA 2: PANTALLA DE LOGIN GESTORES / ADMIN                           -->
+  <!-- ===================================================================== -->
+  <div id="loginScreen" class="hidden min-h-screen flex items-center justify-center p-4 bg-animated-grid relative">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-8 relative z-10">
+      <button onclick="mostrarRankingPublico()" class="mb-4 text-xs font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1">
+        <i class="fa-solid fa-arrow-left"></i> Volver al Ranking en Vivo
+      </button>
       <div class="text-center mb-6">
         <div class="w-16 h-16 bg-orange-500 text-white rounded-2xl flex items-center justify-center mx-auto text-3xl shadow-lg mb-3">
-          <i class="fa-solid fa-recycle"></i>
+          <i class="fa-solid fa-microchip"></i>
         </div>
-        <h1 class="text-2xl font-bold text-slate-900">Arca Tech RAEE</h1>
-        <p class="text-sm text-slate-500">Eight Academy — Gestión de Reciclaje Tecnológico</p>
+        <h1 class="text-2xl font-bold text-slate-900">Acceso al Taller</h1>
+        <p class="text-sm text-slate-500">Estudiantes Gestores y Coordinación STEAM</p>
       </div>
       <form id="loginForm" class="space-y-4">
         <div>
@@ -44,7 +177,9 @@
     </div>
   </div>
 
-  <!-- APLICACIÓN PRINCIPAL -->
+  <!-- ===================================================================== -->
+  <!-- VISTA 3: APLICACIÓN INTERNA (GESTORES / ADMIN)                        -->
+  <!-- ===================================================================== -->
   <div id="appShell" class="hidden">
     <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
       <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
@@ -82,7 +217,6 @@
     </nav>
 
     <main class="max-w-7xl mx-auto p-4 space-y-6">
-
       <!-- 1. DASHBOARD -->
       <section id="sec-dashboard" class="tab-section space-y-6">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -305,8 +439,8 @@
     // =========================================================================
     // PEGA AQUÍ TUS 2 LLAVES GRATUITAS DE SUPABASE (Project Settings > API)
     // =========================================================================
-    const SUPABASE_URL = "https://xcbpppbnyjsgcsiaihpf.supabase.co";
-    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhjYnBwcGJueWpzZ2NzaWFpaHBmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNzU3MTEsImV4cCI6MjExMTc1MTcxMX0.07mh_M7deZWxKulWrIIUqN8p3Hgvjrw5Pgxb-YybKcM";
+    const SUPABASE_URL = "https://TU-PROYECTO.supabase.co";
+    const SUPABASE_ANON_KEY = "TU_CLAVE_ANON_PUBLIC";
 
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -316,6 +450,99 @@
     let auditoriaCache = [];
     let estadoFiltroActual = "TODOS";
     let fotoComprimidaBlob = null;
+
+    // --- NAVEGACIÓN ENTRE ARENA PÚBLICA Y LOGIN ---
+    window.mostrarLogin = () => {
+      document.getElementById("publicRankingScreen").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+    };
+    window.mostrarRankingPublico = () => {
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("publicRankingScreen").classList.remove("hidden");
+      cargarRankingPublico();
+    };
+
+    // --- CARGA Y RENDERIZADO DE LA ARENA PÚBLICA EN VIVO ---
+    async function cargarRankingPublico() {
+      const { data, error } = await sb.from("equipos").select("codigo, donante_curso, categoria, peso_kg, estado_actual, fecha_ingreso").order("id", { ascending: false });
+      if (error || !data) return;
+
+      const totalKg = data.reduce((acc, e) => acc + Number(e.peso_kg || 0), 0);
+      const recitecKg = data.filter(e => e.estado_actual === "4. Desmantelado").reduce((acc, e) => acc + Number(e.peso_kg || 0), 0);
+      const pct = Math.min(100, Math.round((recitecKg / 40) * 100));
+
+      document.getElementById("pubTotalKg").textContent = `${totalKg.toFixed(1)} kg`;
+      document.getElementById("pubTotalEquipos").textContent = data.length;
+      document.getElementById("pubMetaPct").textContent = `${pct}%`;
+      document.getElementById("pubMetaBar").style.width = `${pct}%`;
+
+      // Agrupar por curso (normalizando mayúsculas/espacios)
+      const mapaCursos = {};
+      data.forEach(e => {
+        const curso = (e.donante_curso || "General").trim().toUpperCase();
+        if (!mapaCursos[curso]) mapaCursos[curso] = { curso, kg: 0, equipos: 0 };
+        mapaCursos[curso].kg += Number(e.peso_kg || 0);
+        mapaCursos[curso].equipos += 1;
+      });
+
+      const ranking = Object.values(mapaCursos).sort((a, b) => b.kg - a.kg);
+      const maxKg = ranking[0] ? ranking[0].kg : 1;
+
+      // Render Podio Top 3 (Orden visual: 2do - 1ro - 3ro en desktop)
+      const top = [ranking[1], ranking[0], ranking[2]];
+      const estilosPodio = [
+        { pos: "2.º LUGAR", altura: "md:h-44", borde: "border-slate-300/40", badge: "bg-slate-300 text-slate-900", icono: "fa-medal text-slate-300" },
+        { pos: "1.º LUGAR", altura: "md:h-56", borde: "border-amber-400/70 shadow-lg shadow-amber-500/20", badge: "bg-amber-400 text-slate-950", icono: "fa-crown text-amber-400" },
+        { pos: "3.º LUGAR", altura: "md:h-36", borde: "border-orange-500/40", badge: "bg-orange-400 text-slate-950", icono: "fa-award text-orange-400" }
+      ];
+
+      document.getElementById("podioTop3").innerHTML = top.map((item, idx) => {
+        const st = estilosPodio[idx];
+        if (!item) return `<div class="hidden md:block"></div>`;
+        return `
+          <div class="bg-white/10 backdrop-blur-md border ${st.borde} rounded-3xl p-5 flex flex-col justify-between ${st.altura} transition hover:scale-[1.02]">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-black px-2.5 py-0.5 rounded-full ${st.badge}">${st.pos}</span>
+              <i class="fa-solid ${st.icono} text-2xl"></i>
+            </div>
+            <div class="my-2">
+              <p class="text-xl font-black text-white truncate">${item.curso}</p>
+              <p class="text-xs text-slate-300">${item.equipos} equipo(s) donado(s)</p>
+            </div>
+            <p class="text-3xl font-black text-orange-400">${item.kg.toFixed(1)} <span class="text-sm font-bold text-white">kg</span></p>
+          </div>
+        `;
+      }).join("");
+
+      // Lista completa con barras animadas
+      document.getElementById("pubRankingLista").innerHTML = ranking.length
+        ? ranking.map((r, i) => `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-sm">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg ${i === 0 ? 'bg-amber-400 text-slate-950' : 'bg-white/10 text-slate-300'} font-black text-xs flex items-center justify-center">
+                  #${i + 1}
+                </span>
+                <span class="font-bold text-white">${r.curso}</span>
+                <span class="text-xs text-slate-400">(${r.equipos} eq.)</span>
+              </div>
+              <span class="font-black text-orange-400">${r.kg.toFixed(1)} kg</span>
+            </div>
+            <div class="w-full bg-white/10 h-3 rounded-full overflow-hidden">
+              <div class="h-3 rounded-full bar-fill ${i === 0 ? 'bg-gradient-to-r from-amber-400 to-orange-500' : 'bg-gradient-to-r from-blue-500 to-cyan-400'}"
+                   style="width: ${(r.kg / maxKg) * 100}%"></div>
+            </div>
+          </div>
+        `).join("")
+        : `<p class="text-sm text-slate-400 text-center py-4">Aún no hay equipos registrados. ¡Sé el primer curso en liderar el marcador!</p>`;
+
+      // Últimos 4 ingresos
+      document.getElementById("pubUltimosIngresos").innerHTML = data.slice(0, 4).map(u => `
+        <span class="bg-white/10 px-2.5 py-1 rounded-lg">
+          <strong class="text-orange-300">${u.donante_curso}</strong> aportó ${u.categoria} (${u.peso_kg} kg)
+        </span>
+      `).join("") || "Sin movimientos recientes.";
+    }
 
     // --- AUTENTICACIÓN ---
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
@@ -341,7 +568,15 @@
 
     (async () => {
       const { data: { session } } = await sb.auth.getSession();
-      if (session) iniciarSesionUI(session.user);
+      if (session) {
+        iniciarSesionUI(session.user);
+      } else {
+        await cargarRankingPublico();
+        // Suscripción en vivo para la pantalla pública
+        sb.channel("publico-en-vivo")
+          .on("postgres_changes", { event: "*", schema: "public", table: "equipos" }, () => cargarRankingPublico())
+          .subscribe();
+      }
     })();
 
     async function iniciarSesionUI(user) {
@@ -360,13 +595,14 @@
       document.getElementById("userBadge").textContent = `${perfil.nombre} (${perfil.rol.toUpperCase()})`;
       if (perfil.rol === "admin") document.getElementById("tabAdminBtn").classList.remove("hidden");
 
+      document.getElementById("publicRankingScreen").classList.add("hidden");
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("appShell").classList.remove("hidden");
       await cargarTodo();
       suscribirTiempoReal();
     }
 
-    // --- NAVEGACIÓN ---
+    // --- NAVEGACIÓN INTERNA ---
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("bg-orange-500", "text-white"));
@@ -458,7 +694,7 @@
       });
     }
 
-    // --- CARGA Y TIEMPO REAL ---
+    // --- CARGA Y TIEMPO REAL INTERNO ---
     async function cargarTodo() {
       const [eqRes, compRes, audRes] = await Promise.all([
         sb.from("equipos").select("*").order("id", { ascending: false }),
@@ -480,7 +716,7 @@
         .subscribe();
     }
 
-    // --- DASHBOARD ---
+    // --- DASHBOARD INTERNO ---
     function renderDashboard() {
       const totalKg = equiposCache.reduce((acc, e) => acc + Number(e.peso_kg || 0), 0);
       const recitecKg = equiposCache.filter(e => e.estado_actual === "4. Desmantelado").reduce((acc, e) => acc + Number(e.peso_kg || 0), 0);
@@ -504,7 +740,10 @@
       document.getElementById("kpiPiezas").textContent = totalPiezas;
 
       const porCurso = {};
-      equiposCache.forEach(e => { porCurso[e.donante_curso] = (porCurso[e.donante_curso] || 0) + Number(e.peso_kg || 0); });
+      equiposCache.forEach(e => {
+        const k = (e.donante_curso || "General").trim().toUpperCase();
+        porCurso[k] = (porCurso[k] || 0) + Number(e.peso_kg || 0);
+      });
       const ordenado = Object.entries(porCurso).sort((a, b) => b[1] - a[1]).slice(0, 6);
       const maxKg = ordenado[0] ? ordenado[0][1] : 1;
 

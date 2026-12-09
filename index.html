@@ -272,7 +272,7 @@
               <div class="p-6 space-y-2 flex-1">
                 <h4 class="font-extrabold text-lg text-white">Diagnóstico y Rescate de Piezas</h4>
                 <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
-                  Realizamos una valoración técnica de cada equipo donde los estudiantes ponen en práctica lo aprendido en clase sobre electrónica y reciclaje responsable. Extraemos motores, sensores, ventiladores y fuentes funcionales para clasificarlos en gavetas dentro de nuestro <strong>Arca de Componentes</strong>.
+                  Realizamos una valoración técnica de cada equipo donde los estudiantes ponen en práctica lo aprendido en clase sobre electrónica y reciclaje responsable. Extraemos motores, sensores, ventiladores, fuentes y componentes discretos para clasificarlos en gavetas dentro de nuestro <strong>Arca de Componentes</strong>.
                 </p>
               </div>
             </div>
@@ -304,10 +304,10 @@
           <div>
             <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Catálogo Abierto en Tiempo Real</span>
             <h2 class="text-2xl md:text-3xl font-black text-white mt-1">Maker Store & Equipos Refurbished</h2>
-            <p class="text-xs md:text-sm text-slate-400 mt-1">Toca cualquier fotografía para verla ampliada a pantalla completa o consulta disponibilidad en el taller.</p>
+            <p class="text-xs md:text-sm text-slate-400 mt-1">Toca cualquier fotografía para verla ampliada a pantalla completa o consulta disponibilidad por código de gaveta.</p>
           </div>
           <div class="w-full md:w-80">
-            <input type="text" id="pubBuscarTienda" placeholder="Buscar laptop, motor, sensor, gaveta..."
+            <input type="text" id="pubBuscarTienda" placeholder="Buscar laptop, motor, resistencia, gaveta A1..."
               class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm outline-none focus:border-orange-400" />
           </div>
         </div>
@@ -366,7 +366,6 @@
   <!-- ===================================================================== -->
   <div id="modalLightbox" onclick="if(event.target === this) cerrarLightbox()"
        class="fixed inset-0 bg-black/95 backdrop-blur-md hidden flex-col justify-between p-4 z-[60] select-none">
-    <!-- Barra superior del visor -->
     <div class="flex items-center justify-between gap-3 max-w-5xl w-full mx-auto pt-1">
       <div class="min-w-0">
         <p id="lbTitulo" class="text-sm md:text-base font-extrabold text-white truncate">Vista Ampliada</p>
@@ -378,7 +377,6 @@
       </button>
     </div>
 
-    <!-- Contenedor central de la imagen completa -->
     <div class="relative flex-1 flex items-center justify-center my-3 max-w-5xl w-full mx-auto overflow-hidden"
          onclick="if(event.target === this) cerrarLightbox()">
       <button type="button" id="lbBtnPrev" onclick="navegarLightbox(-1)"
@@ -395,7 +393,6 @@
       </button>
     </div>
 
-    <!-- Tira de miniaturas inferiores -->
     <div id="lbMiniaturas" class="flex items-center justify-center gap-2 pb-2 overflow-x-auto max-w-5xl w-full mx-auto"></div>
   </div>
 
@@ -624,7 +621,6 @@
               </div>
             </div>
 
-            <!-- Campo condicional si selecciona "Otro" -->
             <div id="boxOtroAparato" class="hidden bg-orange-50 border border-orange-200 rounded-xl p-4">
               <label class="block text-sm font-bold text-orange-800 mb-1">
                 <i class="fa-solid fa-pen-to-square mr-1"></i> ¿Qué aparato es? *
@@ -633,7 +629,6 @@
                 class="w-full px-4 py-2.5 rounded-xl border border-orange-300 bg-white text-base outline-none focus:ring-2 focus:ring-orange-500" />
             </div>
 
-            <!-- Observaciones visuales al recibir -->
             <div>
               <label class="block text-sm font-bold text-slate-700 mb-1">
                 7. Diagnóstico Visual / Observaciones de Recepción
@@ -672,10 +667,14 @@
       <!-- 4. ARCA DE COMPONENTES & MAKER STORE -->
       <section id="sec-arca" class="tab-section hidden space-y-4">
         <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row gap-3">
-          <input type="text" id="buscarPieza" placeholder="Buscar motor, sensor, ventilador, gaveta o código EA-2026..."
+          <input type="text" id="buscarPieza" placeholder="Buscar motor, sensor, resistencia, capacitor, gaveta A1 o código EA-2026..."
             class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-base" />
-          <button onclick="abrirModalNuevaPieza('MANUAL')" class="touch-btn px-5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-sm">
-            <i class="fa-solid fa-plus mr-1"></i> Ingreso Directo Pieza
+          <button onclick="document.getElementById('modalGuiaDewey').classList.remove('hidden'); document.getElementById('modalGuiaDewey').classList.add('flex');"
+            class="touch-btn px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold rounded-xl text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-book-bookmark text-orange-500"></i> Guía Dewey
+          </button>
+          <button onclick="abrirModalNuevaPieza('MANUAL')" class="touch-btn px-5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-plus"></i> Ingreso Directo Pieza
           </button>
         </div>
 
@@ -713,6 +712,59 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <!-- MODAL GUÍA DEWEY DE CLASIFICACIÓN (CONSULTA RÁPIDA EN TALLER) -->
+  <div id="modalGuiaDewey" class="fixed inset-0 bg-black/65 hidden items-center justify-center p-4 z-50 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-6 space-y-4 my-8 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900"><i class="fa-solid fa-book-bookmark text-orange-500 mr-2"></i>Índice Dewey — Arca de Componentes</h3>
+          <p class="text-xs text-slate-500">Coordenada Física (Gavetero 3×6) + Familia Funcional (100 a 700)</p>
+        </div>
+        <button onclick="cerrarModal('modalGuiaDewey')" class="text-slate-400 hover:text-slate-700 text-xl"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs max-h-[65vh] overflow-y-auto pr-1">
+        <div class="p-3 rounded-xl border-l-4 border-red-500 bg-red-50/50">
+          <p class="font-extrabold text-red-800">100 • Motores y Actuadores (Fila 1)</p>
+          <p class="text-slate-700 mt-1"><strong>A1 • 110:</strong> Motores DC (con/sin caja)<br><strong>B1 • 120:</strong> Motores Paso a Paso<br><strong>C1 • 130:</strong> Servos y Solenoides</p>
+        </div>
+        <div class="p-3 rounded-xl border-l-4 border-blue-500 bg-blue-50/50">
+          <p class="font-extrabold text-blue-800">200 • Sensores e Interruptores (Fila 2)</p>
+          <p class="text-slate-700 mt-1"><strong>A2 • 210:</strong> Finales de carrera / microswitches<br><strong>B2 • 220:</strong> Sensores IR, ópticos, LDR, encoders<br><strong>C2 • 240:</strong> Potenciómetros, pulsadores, switches</p>
+        </div>
+        <div class="p-3 rounded-xl border-l-4 border-amber-500 bg-amber-50/50">
+          <p class="font-extrabold text-amber-800">300 • Energía y Potencia (Fila 3)</p>
+          <p class="text-slate-700 mt-1"><strong>A3 • 310:</strong> Reguladores, relés, transformadores<br><strong>B3 • 320:</strong> Portapilas y celdas<br><strong>C3 • 340:</strong> Cables poder, plugs DC, conectores<br><strong>M1 • 310:</strong> Fuentes PC / cargadores grandes (Caja)</p>
+        </div>
+        <div class="p-3 rounded-xl border-l-4 border-cyan-500 bg-cyan-50/50">
+          <p class="font-extrabold text-cyan-800">400 • Ventilación y Térmica (Fila 4)</p>
+          <p class="text-slate-700 mt-1"><strong>A4 • 410:</strong> Ventiladores / Coolers 5V-12V<br><strong>B4 • 420:</strong> Disipadores aluminio/cobre<br><strong>C4 • 430:</strong> Termistores y celdas Peltier</p>
+        </div>
+        <div class="p-3 rounded-xl border-l-4 border-emerald-500 bg-emerald-50/50">
+          <p class="font-extrabold text-emerald-800">500 • Mecánica y Transmisión (Fila 5)</p>
+          <p class="text-slate-700 mt-1"><strong>A5 • 510:</strong> Engranajes, poleas, correas<br><strong>B5 • 520:</strong> Ejes cortos, resortes, rodamientos<br><strong>C5 • 530:</strong> Tornillería M2/M3/M4, tuercas<br><strong>M2 • 520:</strong> Ejes largos de impresora (Caja)</p>
+        </div>
+        <div class="p-3 rounded-xl border-l-4 border-purple-500 bg-purple-50/50">
+          <p class="font-extrabold text-purple-800">600 • Pantallas, Audio y Placas (Fila 6)</p>
+          <p class="text-slate-700 mt-1"><strong>A6 • 610:</strong> Displays LCD/OLED, LEDs<br><strong>B6 • 620:</strong> Parlantes, buzzers, micrófonos<br><strong>C6 • 630:</strong> Módulos Wi-Fi/BT, cables Dupont</p>
+        </div>
+        <div class="p-3 rounded-xl border-l-4 border-orange-500 bg-orange-50/50 md:col-span-2">
+          <p class="font-extrabold text-orange-800">700 • Electrónica Discreta (Módulo 2: Columnas D, E, F)</p>
+          <p class="text-slate-700 mt-1">
+            <strong>D1/E1/F1 • 710:</strong> Resistencias (bajas &lt;1kΩ, medias 1k-100kΩ, altas &gt;100kΩ) &nbsp;|&nbsp;
+            <strong>D2/E2 • 720:</strong> Capacitores electrolíticos y cerámicos &nbsp;|&nbsp;
+            <strong>D3/E3 • 730:</strong> Diodos, puentes rectificadores, transistores BJT y MOSFET &nbsp;|&nbsp;
+            <strong>D4 • 740:</strong> Circuitos integrados (555, op-amps, optoacopladores)
+          </p>
+        </div>
+      </div>
+
+      <button onclick="cerrarModal('modalGuiaDewey')" class="w-full py-2.5 bg-slate-900 text-white rounded-xl font-bold text-xs">
+        Entendido
+      </button>
+    </div>
   </div>
 
   <!-- MODAL INTERNO: EDITAR FICHA VITRINA REFURBISHED -->
@@ -782,26 +834,83 @@
     </div>
   </div>
 
-  <!-- MODAL: RESCATAR PIEZAS -->
+  <!-- MODAL: RESCATAR PIEZAS (CON SELECTOR DE GAVETA DEWEY) -->
   <div id="modalPieza" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
       <h3 class="text-lg font-bold text-slate-900">Rescatar Pieza al Arca</h3>
       <p class="text-xs text-slate-500">Equipo Origen: <strong id="lblOrigenPieza" class="text-orange-600"></strong></p>
       <form id="formPieza" class="space-y-3">
         <input type="hidden" id="piezaOrigenId" />
-        <input type="text" id="piezaNombre" required placeholder="Nombre (ej. Motor a paso NEMA 17)" class="w-full px-3 py-2.5 border rounded-xl text-sm" />
-        <div class="grid grid-cols-2 gap-3">
-          <select id="piezaCategoria" class="px-3 py-2.5 border rounded-xl text-sm bg-white">
-            <option>Motores</option>
-            <option>Sensores</option>
-            <option>Fuentes/Energía</option>
-            <option>Ventilación</option>
-            <option>Tornillería/Mecánica</option>
-            <option>Pantallas/Placas</option>
-          </select>
-          <input type="text" id="piezaGaveta" required placeholder="Gaveta (ej. A-02)" class="w-full px-3 py-2.5 border rounded-xl text-sm" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nombre y Valor / Especificación *</label>
+          <input type="text" id="piezaNombre" required placeholder="Ej. Motor paso a paso 12V / Resistencia 10kΩ / Capacitor 100uF"
+            class="w-full px-3 py-2.5 border rounded-xl text-sm" />
         </div>
-        <div class="grid grid-cols-2 gap-3 items-center">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Familia Dewey *</label>
+            <select id="piezaCategoria" class="w-full px-3 py-2.5 border rounded-xl text-sm bg-white">
+              <option value="100 - Motores">100 - Motores</option>
+              <option value="200 - Sensores">200 - Sensores</option>
+              <option value="300 - Energía">300 - Energía</option>
+              <option value="400 - Ventilación">400 - Ventilación</option>
+              <option value="500 - Mecánica">500 - Mecánica</option>
+              <option value="600 - Pantallas/Placas">600 - Pantallas/Placas</option>
+              <option value="700 - Electrónica Discreta">700 - Discreta (R/C/D/T)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Gaveta (Coordenada • Código) *</label>
+            <select id="piezaGaveta" required class="w-full px-3 py-2.5 border rounded-xl text-sm bg-white">
+              <optgroup label="100 • Motores (Fila 1)">
+                <option value="A1 • 110">A1 • 110 (Motores DC)</option>
+                <option value="B1 • 120">B1 • 120 (Paso a Paso)</option>
+                <option value="C1 • 130">C1 • 130 (Servos/Solenoides)</option>
+              </optgroup>
+              <optgroup label="200 • Sensores (Fila 2)">
+                <option value="A2 • 210">A2 • 210 (Finales Carrera)</option>
+                <option value="B2 • 220">B2 • 220 (Ópticos / IR / LDR)</option>
+                <option value="C2 • 240">C2 • 240 (Potenciómetros/Botones)</option>
+              </optgroup>
+              <optgroup label="300 • Energía (Fila 3)">
+                <option value="A3 • 310">A3 • 310 (Reguladores/Relés)</option>
+                <option value="B3 • 320">B3 • 320 (Baterías/Portapilas)</option>
+                <option value="C3 • 340">C3 • 340 (Cables/Plugs DC)</option>
+                <option value="M1 • 310">M1 • 310 (Caja Fuentes Grandes)</option>
+              </optgroup>
+              <optgroup label="400 • Ventilación (Fila 4)">
+                <option value="A4 • 410">A4 • 410 (Coolers 5V-12V)</option>
+                <option value="B4 • 420">B4 • 420 (Disipadores)</option>
+                <option value="C4 • 430">C4 • 430 (Térmicos / Peltier)</option>
+              </optgroup>
+              <optgroup label="500 • Mecánica (Fila 5)">
+                <option value="A5 • 510">A5 • 510 (Engranajes/Poleas)</option>
+                <option value="B5 • 520">B5 • 520 (Ejes/Resortes)</option>
+                <option value="C5 • 530">C5 • 530 (Tornillería/Tuercas)</option>
+                <option value="M2 • 520">M2 • 520 (Caja Ejes Largos)</option>
+              </optgroup>
+              <optgroup label="600 • Pantallas/Placas (Fila 6)">
+                <option value="A6 • 610">A6 • 610 (Displays/LEDs)</option>
+                <option value="B6 • 620">B6 • 620 (Parlantes/Buzzers)</option>
+                <option value="C6 • 630">C6 • 630 (Módulos Wi-Fi/Dupont)</option>
+              </optgroup>
+              <optgroup label="700 • Electrónica Discreta (Módulo 2)">
+                <option value="D1 • 710">D1 • 710 (Resistencias &lt;1kΩ)</option>
+                <option value="E1 • 710">E1 • 710 (Resistencias 1k-100kΩ)</option>
+                <option value="F1 • 710">F1 • 710 (Resistencias &gt;100kΩ)</option>
+                <option value="D2 • 720">D2 • 720 (Capacitores Electrolíticos)</option>
+                <option value="E2 • 720">E2 • 720 (Capacitores Cerámicos)</option>
+                <option value="D3 • 730">D3 • 730 (Diodos / Puentes)</option>
+                <option value="E3 • 730">E3 • 730 (Transistores BJT/MOSFET)</option>
+                <option value="D4 • 740">D4 • 740 (Circuitos Integrados)</option>
+              </optgroup>
+              <optgroup label="Cuarentena de Piezas">
+                <option value="Z0 • 000">Z0 • 000 (Por Clasificar)</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 items-center pt-1">
           <input type="number" id="piezaCantidad" min="1" value="1" required class="w-full px-3 py-2.5 border rounded-xl text-sm" />
           <label class="flex items-center gap-2 text-sm font-medium">
             <input type="checkbox" id="piezaProbado" class="w-5 h-5 accent-emerald-600" /> Funcional OK
@@ -850,7 +959,6 @@
     let fotosRecepcionBlobs = [];
     let fotosRefurbItems = [];
 
-    // Estado del visor Lightbox a pantalla completa
     let lightboxLista = [];
     let lightboxIndice = 0;
     let lightboxTituloTexto = "";
@@ -864,7 +972,7 @@
       return eq.foto_refurbished_url ? [eq.foto_refurbished_url] : [];
     }
 
-    // --- FUNCIONES LIGHTBOX (AMPLIACIÓN DE FOTOS) ---
+    // --- LIGHTBOX ---
     window.abrirLightboxEquipo = (codigo, tipo = "vitrina", indiceInicial = 0) => {
       const eq = publicEquiposCache.find(e => e.codigo === codigo) || equiposCache.find(e => e.codigo === codigo);
       if (!eq) return;
@@ -949,7 +1057,6 @@
       if (e.key === "ArrowRight") navegarLightbox(1);
     });
 
-    // Mostrar/ocultar campo "Otro aparato" en Recepción
     document.getElementById("recCategoria").addEventListener("change", (e) => {
       const box = document.getElementById("boxOtroAparato");
       const inputOtro = document.getElementById("recOtroNombre");
@@ -990,7 +1097,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    // --- CARGA Y RENDERIZADO DEL PORTAL PÚBLICO EN VIVO ---
+    // --- PORTAL PÚBLICO ---
     async function cargarDatosPublicos() {
       const [eqRes, compRes] = await Promise.all([
         sb.from("equipos").select("codigo, foto_url, fotos_recepcion, foto_refurbished_url, fotos_refurbished, donante_curso, categoria, observaciones_recepcion, peso_kg, estado_actual, titulo_vitrina, especificaciones, precio, estado_vitrina, fecha_ingreso").order("id", { ascending: false }),
@@ -1338,7 +1445,7 @@
       });
     });
 
-    // --- UTILIDAD COMPRESIÓN DE FOTO (PROMESA) ---
+    // --- COMPRESIÓN DE FOTO ---
     function comprimirImagenAsync(file) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -1358,7 +1465,7 @@
       });
     }
 
-    // --- MANEJO DE HASTA 3 FOTOS EN RECEPCIÓN ---
+    // --- HASTA 3 FOTOS EN RECEPCIÓN ---
     function renderPreviewFotosRecepcion() {
       const grid = document.getElementById("gridPreviewFotos");
       const contador = document.getElementById("contadorFotosRec");
@@ -1398,7 +1505,7 @@
       renderPreviewFotosRecepcion();
     });
 
-    // --- MANEJO DE HASTA 3 FOTOS EN REFURBISHED ---
+    // --- HASTA 3 FOTOS EN REFURBISHED ---
     function renderPreviewFotosRefurb() {
       const grid = document.getElementById("gridPreviewRefurbFotos");
       const contador = document.getElementById("contadorFotosRefurb");
@@ -1612,218 +1719,4 @@
                   <h3 class="font-bold text-slate-900">${eq.titulo_vitrina || eq.categoria}</h3>
                   ${alerta ? `<span class="text-[10px] bg-red-100 text-red-700 font-bold px-2 py-0.5 rounded-full">+14 DÍAS</span>` : ""}
                 </div>
-                <p class="text-xs text-slate-500">Donante: ${eq.donante_nombre} (${eq.donante_curso})</p>
-                ${eq.observaciones_recepcion ? `
-                  <p class="text-xs bg-amber-50 text-amber-900 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-2">
-                    <i class="fa-solid fa-eye mr-1 text-amber-600"></i><strong>Obs:</strong> ${eq.observaciones_recepcion}
-                  </p>
-                ` : ""}
-                ${esRefurb ? `<p class="text-xs text-emerald-700 font-bold mt-1">Vitrina: ${eq.estado_vitrina || 'Disponible'} ${Number(eq.precio) > 0 ? '• $' + Number(eq.precio).toFixed(2) : ''}</p>` : ""}
-                ${eq.acta_recitec ? `<p class="text-xs text-emerald-700 font-bold mt-1">Acta Recitec: ${eq.acta_recitec}</p>` : ""}
-              </div>
-              <div class="space-y-2 pt-2 border-t border-slate-100">
-                <select onchange="cambiarEstadoEquipo('${eq.codigo}', this.value)" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold">
-                  <option ${eq.estado_actual === '1. En Cuarentena' ? 'selected' : ''}>1. En Cuarentena</option>
-                  <option ${eq.estado_actual === '2. En Despiece' ? 'selected' : ''}>2. En Despiece</option>
-                  <option ${eq.estado_actual === '3. Refurbished' ? 'selected' : ''}>3. Refurbished</option>
-                  <option ${eq.estado_actual === '4. Desmantelado' ? 'selected' : ''}>4. Desmantelado</option>
-                  <option ${eq.estado_actual === '5. Entregado a Recitec' ? 'selected' : ''}>5. Entregado a Recitec</option>
-                </select>
-                ${esRefurb ? `
-                  <button onclick="abrirModalRefurbished('${eq.codigo}')" class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition">
-                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Editar Ficha Vitrina
-                  </button>
-                ` : ""}
-                <button onclick="abrirModalNuevaPieza('${eq.codigo}')" class="w-full py-2 bg-orange-50 hover:bg-orange-100 text-orange-700 font-bold rounded-xl text-xs transition">
-                  <i class="fa-solid fa-screwdriver-wrench mr-1"></i> Extraer Pieza al Arca
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    window.cambiarEstadoEquipo = async (codigo, nuevoEstado) => {
-      await sb.from("equipos").update({ estado_actual: nuevoEstado }).eq("codigo", codigo);
-      await registrarAuditoria("CAMBIO_ESTADO", codigo, `Estado actualizado a: ${nuevoEstado}`);
-      await cargarTodo();
-      if (nuevoEstado === "3. Refurbished") {
-        abrirModalRefurbished(codigo);
-      }
-    };
-
-    // --- MODAL INTERNO REFURBISHED ---
-    window.abrirModalRefurbished = (codigo) => {
-      const eq = equiposCache.find(e => e.codigo === codigo);
-      if (!eq) return;
-
-      document.getElementById("refurbCodigo").value = eq.codigo;
-      document.getElementById("refurbCodigoBadge").textContent = eq.codigo;
-      document.getElementById("refurbTitulo").value = eq.titulo_vitrina || `${eq.categoria} Reacondicionado`;
-      document.getElementById("refurbSpecs").value = eq.especificaciones || "";
-      document.getElementById("refurbPrecio").value = eq.precio || 0;
-      document.getElementById("refurbEstadoVitrina").value = eq.estado_vitrina || "Disponible";
-
-      const existentes = obtenerFotosRefurb(eq);
-      fotosRefurbItems = existentes.map(url => ({ url, previewUrl: url }));
-      renderPreviewFotosRefurb();
-
-      document.getElementById("modalRefurbished").classList.remove("hidden");
-      document.getElementById("modalRefurbished").classList.add("flex");
-    };
-
-    document.getElementById("formRefurbished").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("btnGuardarRefurb");
-      btn.disabled = true;
-      btn.textContent = "Guardando ficha y fotos...";
-
-      try {
-        const codigo = document.getElementById("refurbCodigo").value;
-        const urlsFinales = [];
-
-        for (let i = 0; i < fotosRefurbItems.length; i++) {
-          const item = fotosRefurbItems[i];
-          if (item.url) {
-            urlsFinales.push(item.url);
-          } else if (item.blob) {
-            const fileName = `refurb_${codigo}_${Date.now()}_${i + 1}.jpg`;
-            const { error: upErr } = await sb.storage.from("fotos-equipos").upload(fileName, item.blob, { contentType: "image/jpeg" });
-            if (!upErr) {
-              const { data: urlData } = sb.storage.from("fotos-equipos").getPublicUrl(fileName);
-              urlsFinales.push(urlData.publicUrl);
-            }
-          }
-        }
-
-        const updates = {
-          foto_refurbished_url: urlsFinales[0] || "",
-          fotos_refurbished: urlsFinales,
-          titulo_vitrina: document.getElementById("refurbTitulo").value.trim(),
-          especificaciones: document.getElementById("refurbSpecs").value.trim(),
-          precio: parseFloat(document.getElementById("refurbPrecio").value || "0"),
-          estado_vitrina: document.getElementById("refurbEstadoVitrina").value
-        };
-
-        const { error } = await sb.from("equipos").update(updates).eq("codigo", codigo);
-        if (error) throw error;
-
-        await registrarAuditoria("ACTUALIZA_REFURBISHED", codigo, `Vitrina actualizada (${urlsFinales.length} fotos): "${updates.titulo_vitrina}" (${updates.estado_vitrina})`);
-        cerrarModal("modalRefurbished");
-        await cargarTodo();
-      } catch (err) {
-        alert("Error al guardar ficha: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Publicar en Vitrina";
-      }
-    });
-
-    window.abrirModalRecitec = async () => {
-      const acta = prompt("Número de Acta de Disposición Final de Recitec (cerrará todos los equipos en '4. Desmantelado'):");
-      if (!acta) return;
-      const listos = equiposCache.filter(e => e.estado_actual === "4. Desmantelado");
-      if (!listos.length) return alert("No hay equipos en estado '4. Desmantelado'.");
-      await sb.from("equipos").update({ estado_actual: "5. Entregado a Recitec", acta_recitec: acta.trim() }).eq("estado_actual", "4. Desmantelado");
-      await registrarAuditoria("ENTREGA_RECITEC", acta.trim(), `Entregados ${listos.length} equipos con Acta #${acta.trim()}`);
-      await cargarTodo();
-    };
-
-    // --- ARCA & MAKER STORE ---
-    window.abrirModalNuevaPieza = (origenId) => {
-      document.getElementById("piezaOrigenId").value = origenId;
-      document.getElementById("lblOrigenPieza").textContent = origenId;
-      document.getElementById("modalPieza").classList.remove("hidden");
-      document.getElementById("modalPieza").classList.add("flex");
-    };
-    window.cerrarModal = (id) => { document.getElementById(id).classList.add("hidden"); document.getElementById(id).classList.remove("flex"); };
-
-    document.getElementById("formPieza").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const data = {
-        nombre: document.getElementById("piezaNombre").value.trim(),
-        categoria: document.getElementById("piezaCategoria").value,
-        equipo_origen_id: document.getElementById("piezaOrigenId").value,
-        gaveta: document.getElementById("piezaGaveta").value.trim().toUpperCase(),
-        cantidad_disponible: parseInt(document.getElementById("piezaCantidad").value, 10),
-        probado_ok: document.getElementById("piezaProbado").checked
-      };
-      await sb.from("componentes").insert(data);
-      await registrarAuditoria("RESCATE_PIEZA", data.equipo_origen_id, `+${data.cantidad_disponible} ${data.nombre} en Gaveta ${data.gaveta}`);
-      e.target.reset();
-      cerrarModal("modalPieza");
-      await cargarTodo();
-    });
-
-    document.getElementById("buscarPieza").addEventListener("input", renderComponentes);
-
-    function renderComponentes() {
-      const q = document.getElementById("buscarPieza").value.toLowerCase();
-      const filtrados = componentesCache.filter(c => c.nombre.toLowerCase().includes(q) || c.gaveta.toLowerCase().includes(q) || c.equipo_origen_id.toLowerCase().includes(q));
-      document.getElementById("gridComponentes").innerHTML = filtrados.map(c => `
-        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-3">
-          <div>
-            <div class="flex justify-between items-center mb-1">
-              <span class="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-lg">Gaveta ${c.gaveta}</span>
-              <span class="text-xs font-bold ${c.probado_ok ? 'text-emerald-600' : 'text-amber-600'}">${c.probado_ok ? 'Verificado OK' : 'Por verificar'}</span>
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">${c.nombre}</h4>
-            <p class="text-xs text-slate-500">${c.categoria} • Origen: <strong>${c.equipo_origen_id}</strong></p>
-          </div>
-          <div class="flex items-center justify-between pt-3 border-t border-slate-100">
-            <span class="text-sm font-extrabold text-slate-800">Stock: ${c.cantidad_disponible}</span>
-            <button ${c.cantidad_disponible <= 0 ? 'disabled' : ''} onclick="abrirModalSalida(${c.id}, '${c.nombre}', ${c.cantidad_disponible})"
-              class="px-3 py-2 bg-slate-900 disabled:bg-slate-300 text-white rounded-xl text-xs font-bold">Entregar / Usar</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    window.abrirModalSalida = (id, nombre, stock) => {
-      document.getElementById("salidaCompId").value = id;
-      document.getElementById("salidaCant").max = stock;
-      document.getElementById("lblSalidaPieza").textContent = `${nombre} (Disponible: ${stock})`;
-      document.getElementById("modalSalida").classList.remove("hidden");
-      document.getElementById("modalSalida").classList.add("flex");
-    };
-
-    document.getElementById("formSalida").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const id = Number(document.getElementById("salidaCompId").value);
-      const cant = parseInt(document.getElementById("salidaCant").value, 10);
-      const est = document.getElementById("salidaEstudiante").value.trim();
-      const proy = document.getElementById("salidaProyecto").value.trim();
-      const comp = componentesCache.find(c => c.id === id);
-      if (!comp || cant > comp.cantidad_disponible) return alert("Stock insuficiente.");
-
-      await sb.from("componentes").update({ cantidad_disponible: comp.cantidad_disponible - cant }).eq("id", id);
-      await registrarAuditoria("SALIDA_MAKER_STORE", comp.equipo_origen_id, `Entrega de ${cant}x ${comp.nombre} a ${est} para proyecto "${proy}"`);
-      e.target.reset();
-      cerrarModal("modalSalida");
-      await cargarTodo();
-    });
-
-    // --- AUDITORÍA Y EXCEL ---
-    function renderAuditoria() {
-      document.getElementById("tablaAuditoria").innerHTML = auditoriaCache.map(a => `
-        <tr>
-          <td class="p-3 whitespace-nowrap text-slate-500">${new Date(a.fecha).toLocaleString("es-EC")}</td>
-          <td class="p-3 font-bold">${a.tipo}</td>
-          <td class="p-3 font-mono text-orange-600">${a.referencia_id}</td>
-          <td class="p-3">${a.detalle}</td>
-          <td class="p-3 font-semibold">${a.usuario_nombre}</td>
-        </tr>
-      `).join("");
-    }
-
-    window.exportarExcel = () => {
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(equiposCache), "Equipos_RAEE");
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(componentesCache), "Arca_Componentes");
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(auditoriaCache), "Auditoria_Inmutable");
-      XLSX.writeFile(wb, `ArcaTech_EightAcademy_${new Date().toISOString().slice(0,10)}.xlsx`);
-    };
-  </script>
-</body>
-</html>
+                <p class="text

@@ -13,7 +13,6 @@
     body { -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, sans-serif; }
     .touch-btn { min-height: 48px; }
 
-    /* Fondo animado estilo circuito / red STEAM */
     .bg-animated-grid {
       background-color: #090d16;
       background-image:
@@ -29,7 +28,6 @@
       100% { background-position: 0 0, 0 0, 36px 36px, 36px 36px; }
     }
 
-    /* Partículas flotantes */
     .orb {
       position: absolute;
       border-radius: 9999px;
@@ -43,7 +41,6 @@
       100% { transform: translateY(-28px) scale(1.08); }
     }
 
-    /* Animación barras de progreso */
     .bar-fill { transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes shimmer {
       0% { transform: translateX(-100%); }
@@ -120,11 +117,8 @@
         </div>
       </header>
 
-      <!-- ================================================================= -->
-      <!-- SUB-VISTA PÚBLICA A: ARENA EN VIVO (RANKING INTERCURSOS)          -->
-      <!-- ================================================================= -->
+      <!-- SUB-VISTA PÚBLICA A: ARENA EN VIVO -->
       <main id="pub-sec-arena" class="pub-section relative z-10 max-w-6xl mx-auto px-4 py-8 space-y-8">
-        <!-- KPIs Globales de Impacto -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-5">
             <p class="text-xs uppercase font-bold tracking-wider text-orange-400">Chatarra Electrónica Rescatada</p>
@@ -145,7 +139,6 @@
           </div>
         </div>
 
-        <!-- PODIO TOP 3 CURSOS -->
         <div>
           <h2 class="text-center text-sm font-bold uppercase tracking-widest text-slate-400 mb-6">
             <i class="fa-solid fa-crown text-amber-400 mr-2"></i>Podio de Líderes Eight Academy
@@ -153,7 +146,6 @@
           <div id="podioTop3" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end max-w-4xl mx-auto"></div>
         </div>
 
-        <!-- TABLA DE POSICIONES COMPLETA -->
         <div class="bg-slate-900/70 backdrop-blur-md border border-white/10 rounded-3xl p-6 shadow-2xl">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
             <h3 class="font-bold text-lg text-white"><i class="fa-solid fa-ranking-star text-orange-400 mr-2"></i>Tabla General por Curso / Área</h3>
@@ -164,7 +156,6 @@
           </div>
         </div>
 
-        <!-- ÚLTIMAS DONACIONES EN VIVO -->
         <div class="bg-white/5 border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-3">
           <span class="px-3 py-1 bg-orange-500 text-slate-950 font-black text-xs rounded-lg uppercase shrink-0">Últimos ingresos</span>
           <div id="pubUltimosIngresos" class="text-xs text-slate-300 flex flex-wrap gap-3">
@@ -173,11 +164,8 @@
         </div>
       </main>
 
-      <!-- ================================================================= -->
-      <!-- SUB-VISTA PÚBLICA B: QUIÉNES SOMOS Y PROCESO DE TRABAJO           -->
-      <!-- ================================================================= -->
+      <!-- SUB-VISTA PÚBLICA B: QUIÉNES SOMOS Y PROCESO -->
       <main id="pub-sec-nosotros" class="pub-section hidden relative z-10 max-w-6xl mx-auto px-4 py-8 space-y-12">
-        <!-- Hero Quiénes Somos -->
         <section class="bg-slate-900/75 backdrop-blur-md border border-white/10 rounded-3xl p-6 md:p-10 shadow-2xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div class="space-y-4">
             <span class="inline-block text-xs font-extrabold uppercase tracking-wider bg-orange-500/20 text-orange-400 border border-orange-500/30 px-3 py-1 rounded-full">
@@ -202,7 +190,6 @@
             </div>
           </div>
 
-          <!-- Imagen Banner Principal -->
           <div class="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl aspect-video bg-slate-800">
             <img src="./ban-principal.jpg"
                  onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./ban-principal.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./ban-principal.JPG';}else{this.src='./ban-principal.PNG';}"
@@ -214,7 +201,6 @@
           </div>
         </section>
 
-        <!-- Qué Hacemos: Proceso en 3 Tarjetas Visuales -->
         <section class="space-y-6">
           <div class="text-center max-w-2xl mx-auto space-y-2">
             <p class="text-xs font-extrabold uppercase tracking-widest text-blue-400">¿Qué Hacemos?</p>
@@ -223,7 +209,6 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- Tarjeta 1 -->
             <div class="bg-slate-900/75 backdrop-blur-md border border-white/10 rounded-3xl overflow-hidden flex flex-col shadow-xl hover:border-orange-500/40 transition">
               <div class="aspect-[4/3] bg-slate-800 relative overflow-hidden">
                 <img src="./paso1.jpg"
@@ -237,12 +222,11 @@
               <div class="p-6 space-y-2 flex-1">
                 <h4 class="font-extrabold text-lg text-white">Recepción y Trazabilidad</h4>
                 <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
-                  Pesamos cada equipo donado, registramos su fotografía inicial y le asignamos una matrícula única (<strong>EA-2026-XXX</strong>) que suma kilogramos al curso donante en tiempo real.
+                  Pesamos cada equipo donado, registramos su evidencia fotográfica y le asignamos una matrícula única (<strong>EA-2026-XXX</strong>) que suma kilogramos al curso donante en tiempo real.
                 </p>
               </div>
             </div>
 
-            <!-- Tarjeta 2 -->
             <div class="bg-slate-900/75 backdrop-blur-md border border-white/10 rounded-3xl overflow-hidden flex flex-col shadow-xl hover:border-blue-500/40 transition">
               <div class="aspect-[4/3] bg-slate-800 relative overflow-hidden">
                 <img src="./paso2.jpg"
@@ -261,7 +245,6 @@
               </div>
             </div>
 
-            <!-- Tarjeta 3 -->
             <div class="bg-slate-900/75 backdrop-blur-md border border-white/10 rounded-3xl overflow-hidden flex flex-col shadow-xl hover:border-emerald-500/40 transition">
               <div class="aspect-[4/3] bg-slate-800 relative overflow-hidden">
                 <img src="./paso3.jpg"
@@ -283,11 +266,8 @@
         </section>
       </main>
 
-      <!-- ================================================================= -->
-      <!-- SUB-VISTA PÚBLICA C: MAKER STORE & VITRINA REFURBISHED            -->
-      <!-- ================================================================= -->
+      <!-- SUB-VISTA PÚBLICA C: MAKER STORE & VITRINA REFURBISHED -->
       <main id="pub-sec-tienda" class="pub-section hidden relative z-10 max-w-6xl mx-auto px-4 py-8 space-y-10">
-        <!-- Encabezado Maker Store -->
         <div class="bg-slate-900/75 backdrop-blur-md border border-white/10 rounded-3xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
             <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Catálogo Abierto en Tiempo Real</span>
@@ -300,7 +280,7 @@
           </div>
         </div>
 
-        <!-- BLOQUE 1: VITRINA REFURBISHED (ANTES VS DESPUÉS) -->
+        <!-- BLOQUE 1: VITRINA REFURBISHED -->
         <section class="space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-xl font-black text-white flex items-center gap-2">
@@ -328,7 +308,6 @@
       </main>
     </div>
 
-    <!-- Footer Público -->
     <footer class="relative z-10 border-t border-white/10 bg-slate-950/80 mt-12">
       <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
         <p>© 2026 <strong>Arca Tech</strong> — Programa de Gestión RAEE y Robótica Educativa • <strong>Eight Academy</strong></p>
@@ -337,9 +316,9 @@
     </footer>
   </div>
 
-  <!-- MODAL PÚBLICO: VER ANTES VS DESPUÉS / DETALLE DE SOLICITUD -->
-  <div id="modalDetallePublico" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-    <div class="bg-slate-900 border border-white/15 text-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+  <!-- MODAL PÚBLICO: GALERÍA ANTES VS DESPUÉS (HASTA 3 FOTOS POR ETAPA) -->
+  <div id="modalDetallePublico" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50 overflow-y-auto">
+    <div class="bg-slate-900 border border-white/15 text-white rounded-3xl max-w-xl w-full p-6 space-y-4 shadow-2xl my-8">
       <div class="flex items-center justify-between">
         <span id="modPubCodigo" class="text-xs font-black bg-orange-500 text-slate-950 px-3 py-1 rounded-lg">EA-2026-000</span>
         <button onclick="cerrarModal('modalDetallePublico')" class="text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
@@ -460,7 +439,7 @@
         </div>
       </section>
 
-      <!-- 2. RECEPCIÓN DE EQUIPOS -->
+      <!-- 2. RECEPCIÓN DE EQUIPOS (HASTA 3 FOTOS) -->
       <section id="sec-recepcion" class="tab-section hidden">
         <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 max-w-2xl mx-auto">
           <h2 class="text-xl font-bold text-slate-900 mb-1">Recepción de Equipo RAEE</h2>
@@ -468,15 +447,20 @@
 
           <form id="formRecepcion" class="space-y-4">
             <div>
-              <label class="block text-sm font-bold text-slate-700 mb-2">1. Fotografía del Equipo</label>
-              <label class="flex flex-col items-center justify-center w-full h-44 border-2 border-dashed border-orange-400 rounded-2xl cursor-pointer bg-orange-50/50 hover:bg-orange-50 transition overflow-hidden relative">
-                <img id="previewFoto" class="hidden w-full h-full object-cover" />
-                <div id="placeholderFoto" class="text-center p-4">
-                  <i class="fa-solid fa-camera text-3xl text-orange-500 mb-2"></i>
-                  <p class="text-sm font-semibold text-slate-700">Toca para abrir cámara (iPad / Móvil)</p>
-                  <p class="text-xs text-slate-400">Compresión automática activada</p>
-                </div>
-                <input type="file" id="inputFoto" accept="image/*" capture="environment" class="hidden" />
+              <div class="flex items-center justify-between mb-2">
+                <label class="block text-sm font-bold text-slate-700">1. Fotografías del Equipo (Máx. 3)</label>
+                <span id="contadorFotosRec" class="text-xs font-bold text-orange-600">0 / 3 fotos</span>
+              </div>
+
+              <!-- Grid de miniaturas seleccionadas -->
+              <div id="gridPreviewFotos" class="grid grid-cols-3 gap-3 mb-3 empty:hidden"></div>
+
+              <!-- Botón agregar foto -->
+              <label id="btnAgregarFotoRec" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-orange-400 rounded-2xl cursor-pointer bg-orange-50/50 hover:bg-orange-50 transition">
+                <i class="fa-solid fa-camera text-2xl text-orange-500 mb-1"></i>
+                <p class="text-sm font-semibold text-slate-700">Toca para tomar o subir fotos (hasta 3)</p>
+                <p class="text-xs text-slate-400">Puedes seleccionar varias a la vez o agregar una por una</p>
+                <input type="file" id="inputFoto" accept="image/*" multiple class="hidden" />
               </label>
             </div>
 
@@ -593,29 +577,32 @@
     </main>
   </div>
 
-  <!-- MODAL INTERNO: EDITAR FICHA VITRINA REFURBISHED -->
+  <!-- MODAL INTERNO: EDITAR FICHA VITRINA REFURBISHED (HASTA 3 FOTOS) -->
   <div id="modalRefurbished" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50 overflow-y-auto">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 my-8">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-bold text-slate-900"><i class="fa-solid fa-wand-magic-sparkles text-emerald-600 mr-2"></i>Ficha Vitrina Refurbished</h3>
         <span id="refurbCodigoBadge" class="text-xs font-black bg-slate-900 text-white px-2.5 py-1 rounded-lg">EA-2026-000</span>
       </div>
-      <p class="text-xs text-slate-500">Sube la fotografía del equipo ya restaurado y completa su descripción para la vitrina pública.</p>
+      <p class="text-xs text-slate-500">Sube hasta <strong>3 fotografías</strong> del equipo ya restaurado para la vitrina pública.</p>
 
       <form id="formRefurbished" class="space-y-3">
         <input type="hidden" id="refurbCodigo" />
 
-        <!-- Nueva fotografía restaurada -->
+        <!-- Galería hasta 3 fotos restauradas -->
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Nueva Fotografía (Equipo limpio / funcionando)</label>
-          <label class="flex flex-col items-center justify-center w-full h-36 border-2 border-dashed border-emerald-400 rounded-xl cursor-pointer bg-emerald-50/40 hover:bg-emerald-50 transition overflow-hidden relative">
-            <img id="previewRefurbFoto" class="hidden w-full h-full object-cover" />
-            <div id="placeholderRefurbFoto" class="text-center p-3">
-              <i class="fa-solid fa-camera-rotate text-2xl text-emerald-600 mb-1"></i>
-              <p class="text-xs font-semibold text-slate-700">Toca para subir nueva foto de vitrina</p>
-              <p class="text-[11px] text-slate-400">Se mantiene la foto original para el Antes vs. Después</p>
-            </div>
-            <input type="file" id="inputRefurbFoto" accept="image/*" capture="environment" class="hidden" />
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-bold text-slate-700">Fotografías Restauradas (Máx. 3)</label>
+            <span id="contadorFotosRefurb" class="text-xs font-bold text-emerald-600">0 / 3 fotos</span>
+          </div>
+
+          <div id="gridPreviewRefurbFotos" class="grid grid-cols-3 gap-2 mb-2 empty:hidden"></div>
+
+          <label id="btnAgregarFotoRefurb" class="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-emerald-400 rounded-xl cursor-pointer bg-emerald-50/40 hover:bg-emerald-50 transition">
+            <i class="fa-solid fa-camera-rotate text-xl text-emerald-600 mb-1"></i>
+            <p class="text-xs font-semibold text-slate-700">Toca para agregar fotos de vitrina (hasta 3)</p>
+            <p class="text-[11px] text-slate-400">Se mantienen las fotos iniciales para el Antes vs. Después</p>
+            <input type="file" id="inputRefurbFoto" accept="image/*" multiple class="hidden" />
           </label>
         </div>
 
@@ -722,8 +709,20 @@
     let publicEquiposCache = [];
     let publicComponentesCache = [];
     let estadoFiltroActual = "TODOS";
-    let fotoComprimidaBlob = null;
-    let fotoRefurbComprimidaBlob = null;
+
+    // Arreglos de fotos (hasta 3 por etapa)
+    let fotosRecepcionBlobs = []; // [{ blob, previewUrl }]
+    let fotosRefurbItems = [];    // [{ url?, blob?, previewUrl }]
+
+    // --- HELPERS PARA OBTENER ARREGLOS DE FOTOS (COMPATIBLE CON REGISTROS ANTERIORES) ---
+    function obtenerFotosRecepcion(eq) {
+      if (Array.isArray(eq.fotos_recepcion) && eq.fotos_recepcion.length > 0) return eq.fotos_recepcion;
+      return eq.foto_url ? [eq.foto_url] : [];
+    }
+    function obtenerFotosRefurb(eq) {
+      if (Array.isArray(eq.fotos_refurbished) && eq.fotos_refurbished.length > 0) return eq.fotos_refurbished;
+      return eq.foto_refurbished_url ? [eq.foto_refurbished_url] : [];
+    }
 
     // --- NAVEGACIÓN ENTRE PORTAL PÚBLICO Y LOGIN ---
     window.mostrarLogin = () => {
@@ -754,7 +753,7 @@
     // --- CARGA Y RENDERIZADO DEL PORTAL PÚBLICO EN VIVO ---
     async function cargarDatosPublicos() {
       const [eqRes, compRes] = await Promise.all([
-        sb.from("equipos").select("codigo, foto_url, foto_refurbished_url, donante_curso, categoria, peso_kg, estado_actual, titulo_vitrina, especificaciones, precio, estado_vitrina, fecha_ingreso").order("id", { ascending: false }),
+        sb.from("equipos").select("codigo, foto_url, fotos_recepcion, foto_refurbished_url, fotos_refurbished, donante_curso, categoria, peso_kg, estado_actual, titulo_vitrina, especificaciones, precio, estado_vitrina, fecha_ingreso").order("id", { ascending: false }),
         sb.from("componentes").select("*").gt("cantidad_disponible", 0).order("id", { ascending: false })
       ]);
 
@@ -845,7 +844,6 @@
     function renderTiendaPublica() {
       const q = (document.getElementById("pubBuscarTienda").value || "").toLowerCase();
 
-      // 1. Equipos Refurbished
       const refurb = publicEquiposCache.filter(e => {
         if (e.estado_actual !== "3. Refurbished") return false;
         const txt = `${e.codigo} ${e.titulo_vitrina || ""} ${e.categoria || ""} ${e.especificaciones || ""}`.toLowerCase();
@@ -855,7 +853,10 @@
       document.getElementById("pubContadorRefurb").textContent = `${refurb.length} equipo(s)`;
       document.getElementById("pubGridRefurbished").innerHTML = refurb.length
         ? refurb.map(eq => {
-          const fotoPrincipal = eq.foto_refurbished_url || eq.foto_url;
+          const fotosRef = obtenerFotosRefurb(eq);
+          const fotosRec = obtenerFotosRecepcion(eq);
+          const galeria = fotosRef.length > 0 ? fotosRef : fotosRec;
+          const fotoPrincipal = galeria[0] || "";
           const titulo = eq.titulo_vitrina || `${eq.categoria} Reacondicionado`;
           const precioNum = Number(eq.precio || 0);
           const precioTexto = precioNum > 0 ? `$${precioNum.toFixed(2)}` : "Préstamo STEAM";
@@ -866,12 +867,22 @@
               <div>
                 <div class="h-48 bg-slate-800 relative">
                   ${fotoPrincipal
-                    ? `<img src="${fotoPrincipal}" class="w-full h-full object-cover" />`
+                    ? `<img id="cardImg_${eq.codigo}" src="${fotoPrincipal}" class="w-full h-full object-cover transition" />`
                     : `<div class="w-full h-full flex items-center justify-center text-slate-500 text-4xl"><i class="fa-solid fa-laptop"></i></div>`}
                   <span class="absolute top-3 left-3 bg-slate-950/85 text-white text-xs font-black px-3 py-1 rounded-lg">${eq.codigo}</span>
                   <span class="absolute top-3 right-3 ${estadoV === 'Disponible' ? 'bg-emerald-400 text-slate-950' : 'bg-amber-400 text-slate-950'} text-xs font-black px-3 py-1 rounded-full">
                     ${estadoV}
                   </span>
+                  ${galeria.length > 1 ? `
+                    <div class="absolute bottom-2 right-2 flex gap-1.5 bg-slate-950/75 p-1 rounded-xl backdrop-blur-sm">
+                      ${galeria.map((url, idx) => `
+                        <button type="button" onclick="document.getElementById('cardImg_${eq.codigo}').src='${url}'"
+                          class="w-8 h-8 rounded-lg overflow-hidden border border-white/30 hover:border-emerald-400 transition">
+                          <img src="${url}" class="w-full h-full object-cover" />
+                        </button>
+                      `).join("")}
+                    </div>
+                  ` : ""}
                 </div>
                 <div class="p-5 space-y-2">
                   <p class="text-[11px] font-bold uppercase tracking-wider text-orange-400">${eq.categoria} • Donado por ${eq.donante_curso}</p>
@@ -886,7 +897,7 @@
                 </div>
                 <button onclick="verDetalleRefurbPublico('${eq.codigo}')"
                   class="px-3.5 py-2 bg-white/10 hover:bg-emerald-500 hover:text-slate-950 text-white rounded-xl text-xs font-bold transition">
-                  <i class="fa-solid fa-eye mr-1"></i> Ver Antes / Después
+                  <i class="fa-solid fa-images mr-1"></i> Ver Antes / Después
                 </button>
               </div>
             </div>
@@ -896,7 +907,6 @@
              No hay equipos Refurbished disponibles con ese filtro en este momento.
            </div>`;
 
-      // 2. Componentes del Arca
       const piezas = publicComponentesCache.filter(c => {
         const txt = `${c.nombre} ${c.categoria} ${c.gaveta} ${c.equipo_origen_id}`.toLowerCase();
         return txt.includes(q);
@@ -939,21 +949,39 @@
       const precioNum = Number(eq.precio || 0);
       const precioTexto = precioNum > 0 ? `$${precioNum.toFixed(2)} USD` : "Préstamo / Uso interno STEAM";
 
+      const fotosAntes = obtenerFotosRecepcion(eq);
+      const fotosDespues = obtenerFotosRefurb(eq);
+      const galeriaDespues = fotosDespues.length > 0 ? fotosDespues : fotosAntes;
+
       document.getElementById("modPubContenido").innerHTML = `
-        <div class="grid grid-cols-2 gap-3">
-          <div class="space-y-1">
-            <span class="text-[10px] uppercase font-bold text-slate-400">Antes (Recepción)</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Columna Antes -->
+          <div class="space-y-2">
+            <span class="text-[10px] uppercase font-bold text-slate-400">Antes — Recepción (${fotosAntes.length})</span>
             <div class="aspect-square rounded-xl overflow-hidden bg-slate-800 border border-white/10">
-              ${eq.foto_url ? `<img src="${eq.foto_url}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-slate-500">Sin foto inicial</div>`}
+              ${fotosAntes[0] ? `<img id="modAntesMain" src="${fotosAntes[0]}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-slate-500 text-xs">Sin foto inicial</div>`}
             </div>
+            ${fotosAntes.length > 1 ? `
+              <div class="flex gap-2">
+                ${fotosAntes.map(u => `<img src="${u}" onclick="document.getElementById('modAntesMain').src='${u}'" class="w-12 h-12 rounded-lg object-cover cursor-pointer border border-white/20 hover:border-orange-400" />`).join("")}
+              </div>
+            ` : ""}
           </div>
-          <div class="space-y-1">
-            <span class="text-[10px] uppercase font-bold text-emerald-400">Después (Refurbished)</span>
+
+          <!-- Columna Después -->
+          <div class="space-y-2">
+            <span class="text-[10px] uppercase font-bold text-emerald-400">Después — Refurbished (${galeriaDespues.length})</span>
             <div class="aspect-square rounded-xl overflow-hidden bg-slate-800 border border-emerald-500/40">
-              ${(eq.foto_refurbished_url || eq.foto_url) ? `<img src="${eq.foto_refurbished_url || eq.foto_url}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-slate-500">Sin foto</div>`}
+              ${galeriaDespues[0] ? `<img id="modDespuesMain" src="${galeriaDespues[0]}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-slate-500 text-xs">Sin foto</div>`}
             </div>
+            ${galeriaDespues.length > 1 ? `
+              <div class="flex gap-2">
+                ${galeriaDespues.map(u => `<img src="${u}" onclick="document.getElementById('modDespuesMain').src='${u}'" class="w-12 h-12 rounded-lg object-cover cursor-pointer border border-emerald-500/30 hover:border-emerald-400" />`).join("")}
+              </div>
+            ` : ""}
           </div>
         </div>
+
         <div class="bg-white/5 rounded-xl p-3 space-y-1">
           <p class="text-xs font-bold text-orange-400">Especificaciones Técnicas:</p>
           <p class="text-xs text-slate-200">${eq.especificaciones || "Revisado y optimizado por el equipo Arca Tech."}</p>
@@ -1052,63 +1080,121 @@
       });
     });
 
-    // --- UTILIDAD COMPRESIÓN DE FOTO ---
-    function comprimirImagen(file, callback) {
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const scale = Math.min(1, 800 / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          canvas.toBlob((blob) => callback(blob), "image/jpeg", 0.75);
+    // --- UTILIDAD COMPRESIÓN DE FOTO (PROMESA) ---
+    function comprimirImagenAsync(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const scale = Math.min(1, 800 / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob((blob) => resolve(blob), "image/jpeg", 0.75);
+          };
+          img.src = ev.target.result;
         };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+        reader.readAsDataURL(file);
+      });
     }
 
-    document.getElementById("inputFoto").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      comprimirImagen(file, (blob) => {
-        fotoComprimidaBlob = blob;
-        const prev = document.getElementById("previewFoto");
-        prev.src = URL.createObjectURL(blob);
-        prev.classList.remove("hidden");
-        document.getElementById("placeholderFoto").classList.add("hidden");
-      });
+    // --- MANEJO DE HASTA 3 FOTOS EN RECEPCIÓN ---
+    function renderPreviewFotosRecepcion() {
+      const grid = document.getElementById("gridPreviewFotos");
+      const contador = document.getElementById("contadorFotosRec");
+      const btnAgregar = document.getElementById("btnAgregarFotoRec");
+
+      contador.textContent = `${fotosRecepcionBlobs.length} / 3 fotos`;
+      btnAgregar.classList.toggle("hidden", fotosRecepcionBlobs.length >= 3);
+
+      grid.innerHTML = fotosRecepcionBlobs.map((item, idx) => `
+        <div class="relative aspect-square rounded-xl overflow-hidden border border-slate-300 bg-slate-100">
+          <img src="${item.previewUrl}" class="w-full h-full object-cover" />
+          <span class="absolute bottom-1 left-1 bg-slate-900/80 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">#${idx + 1}</span>
+          <button type="button" onclick="quitarFotoRecepcion(${idx})"
+            class="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center shadow">
+            ×
+          </button>
+        </div>
+      `).join("");
+    }
+
+    window.quitarFotoRecepcion = (idx) => {
+      fotosRecepcionBlobs.splice(idx, 1);
+      renderPreviewFotosRecepcion();
+    };
+
+    document.getElementById("inputFoto").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      const cupo = 3 - fotosRecepcionBlobs.length;
+      if (files.length > cupo) {
+        alert(`Solo puedes subir hasta 3 fotos por equipo. Se agregarán las primeras ${cupo}.`);
+      }
+      for (const file of files.slice(0, cupo)) {
+        const blob = await comprimirImagenAsync(file);
+        fotosRecepcionBlobs.push({ blob, previewUrl: URL.createObjectURL(blob) });
+      }
+      e.target.value = "";
+      renderPreviewFotosRecepcion();
     });
 
-    document.getElementById("inputRefurbFoto").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      comprimirImagen(file, (blob) => {
-        fotoRefurbComprimidaBlob = blob;
-        const prev = document.getElementById("previewRefurbFoto");
-        prev.src = URL.createObjectURL(blob);
-        prev.classList.remove("hidden");
-        document.getElementById("placeholderRefurbFoto").classList.add("hidden");
-      });
+    // --- MANEJO DE HASTA 3 FOTOS EN REFURBISHED ---
+    function renderPreviewFotosRefurb() {
+      const grid = document.getElementById("gridPreviewRefurbFotos");
+      const contador = document.getElementById("contadorFotosRefurb");
+      const btnAgregar = document.getElementById("btnAgregarFotoRefurb");
+
+      contador.textContent = `${fotosRefurbItems.length} / 3 fotos`;
+      btnAgregar.classList.toggle("hidden", fotosRefurbItems.length >= 3);
+
+      grid.innerHTML = fotosRefurbItems.map((item, idx) => `
+        <div class="relative aspect-square rounded-xl overflow-hidden border border-emerald-400 bg-slate-100">
+          <img src="${item.previewUrl}" class="w-full h-full object-cover" />
+          <span class="absolute bottom-1 left-1 bg-emerald-900/85 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">#${idx + 1}</span>
+          <button type="button" onclick="quitarFotoRefurb(${idx})"
+            class="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center shadow">
+            ×
+          </button>
+        </div>
+      `).join("");
+    }
+
+    window.quitarFotoRefurb = (idx) => {
+      fotosRefurbItems.splice(idx, 1);
+      renderPreviewFotosRefurb();
+    };
+
+    document.getElementById("inputRefurbFoto").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      const cupo = 3 - fotosRefurbItems.length;
+      if (files.length > cupo) {
+        alert(`Máximo 3 fotos en vitrina. Se agregarán las primeras ${cupo}.`);
+      }
+      for (const file of files.slice(0, cupo)) {
+        const blob = await comprimirImagenAsync(file);
+        fotosRefurbItems.push({ blob, previewUrl: URL.createObjectURL(blob) });
+      }
+      e.target.value = "";
+      renderPreviewFotosRefurb();
     });
 
-    // --- REGISTRAR EQUIPO ---
+    // --- REGISTRAR EQUIPO (SUBE HASTA 3 FOTOS) ---
     document.getElementById("formRecepcion").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("btnGuardarEquipo");
       btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i> Guardando...`;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i> Subiendo ${fotosRecepcionBlobs.length} foto(s)...`;
 
       try {
-        let fotoUrl = "";
-        if (fotoComprimidaBlob) {
-          const fileName = `eq_${Date.now()}.jpg`;
-          const { error: upErr } = await sb.storage.from("fotos-equipos").upload(fileName, fotoComprimidaBlob, { contentType: "image/jpeg" });
+        const urlsSubidas = [];
+        for (let i = 0; i < fotosRecepcionBlobs.length; i++) {
+          const fileName = `eq_${Date.now()}_${i + 1}.jpg`;
+          const { error: upErr } = await sb.storage.from("fotos-equipos").upload(fileName, fotosRecepcionBlobs[i].blob, { contentType: "image/jpeg" });
           if (!upErr) {
             const { data: urlData } = sb.storage.from("fotos-equipos").getPublicUrl(fileName);
-            fotoUrl = urlData.publicUrl;
+            urlsSubidas.push(urlData.publicUrl);
           }
         }
 
@@ -1116,7 +1202,8 @@
         const estadoActual = estadoInicial === "Descarte directo" ? "4. Desmantelado" : "1. En Cuarentena";
 
         const { data: nuevoEq, error } = await sb.from("equipos").insert({
-          foto_url: fotoUrl,
+          foto_url: urlsSubidas[0] || "",
+          fotos_recepcion: urlsSubidas,
           donante_nombre: document.getElementById("recDonante").value.trim(),
           donante_curso: document.getElementById("recCurso").value.trim(),
           categoria: document.getElementById("recCategoria").value,
@@ -1128,13 +1215,12 @@
 
         if (error) throw error;
 
-        await registrarAuditoria("INGRESO_EQUIPO", nuevoEq.codigo, `Ingreso de ${nuevoEq.categoria} (${nuevoEq.peso_kg} kg) donado por ${nuevoEq.donante_nombre}`);
-        alert(`¡Equipo registrado!\n\nEscribe este código en el equipo:\n${nuevoEq.codigo}`);
+        await registrarAuditoria("INGRESO_EQUIPO", nuevoEq.codigo, `Ingreso de ${nuevoEq.categoria} (${nuevoEq.peso_kg} kg, ${urlsSubidas.length} fotos) donado por ${nuevoEq.donante_nombre}`);
+        alert(`¡Equipo registrado con ${urlsSubidas.length} foto(s)!\n\nEscribe este código en el equipo:\n${nuevoEq.codigo}`);
 
         e.target.reset();
-        fotoComprimidaBlob = null;
-        document.getElementById("previewFoto").classList.add("hidden");
-        document.getElementById("placeholderFoto").classList.remove("hidden");
+        fotosRecepcionBlobs = [];
+        renderPreviewFotosRecepcion();
         await cargarTodo();
       } catch (err) {
         alert("Error: " + err.message);
@@ -1231,7 +1317,10 @@
       document.getElementById("gridEquipos").innerHTML = lista.map(eq => {
         const alerta = eq.estado_actual === "1. En Cuarentena" && (ahora - new Date(eq.fecha_ingreso).getTime()) > catorceDias;
         const esRefurb = eq.estado_actual === "3. Refurbished";
-        const fotoMostrar = (esRefurb && eq.foto_refurbished_url) ? eq.foto_refurbished_url : eq.foto_url;
+        const fotosRef = obtenerFotosRefurb(eq);
+        const fotosRec = obtenerFotosRecepcion(eq);
+        const galeria = (esRefurb && fotosRef.length > 0) ? fotosRef : fotosRec;
+        const fotoMostrar = galeria[0] || "";
 
         return `
           <div class="bg-white rounded-2xl shadow-sm border ${alerta ? 'border-red-400 ring-2 ring-red-100' : 'border-slate-200'} overflow-hidden flex flex-col">
@@ -1239,6 +1328,11 @@
               ${fotoMostrar ? `<img src="${fotoMostrar}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-slate-400 text-3xl"><i class="fa-solid fa-box-open"></i></div>`}
               <span class="absolute top-2 left-2 bg-slate-900/90 text-white text-xs font-bold px-3 py-1 rounded-lg">${eq.codigo}</span>
               <span class="absolute top-2 right-2 bg-orange-500 text-white text-xs font-bold px-2.5 py-1 rounded-lg">${eq.peso_kg} kg</span>
+              ${galeria.length > 1 ? `
+                <span class="absolute bottom-2 right-2 bg-slate-900/85 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
+                  <i class="fa-solid fa-images mr-1"></i>${galeria.length} fotos
+                </span>
+              ` : ""}
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
               <div>
@@ -1282,12 +1376,11 @@
       }
     };
 
-    // --- MODAL INTERNO REFURBISHED ---
+    // --- MODAL INTERNO REFURBISHED (HASTA 3 FOTOS) ---
     window.abrirModalRefurbished = (codigo) => {
       const eq = equiposCache.find(e => e.codigo === codigo);
       if (!eq) return;
 
-      fotoRefurbComprimidaBlob = null;
       document.getElementById("refurbCodigo").value = eq.codigo;
       document.getElementById("refurbCodigoBadge").textContent = eq.codigo;
       document.getElementById("refurbTitulo").value = eq.titulo_vitrina || `${eq.categoria} Reacondicionado`;
@@ -1295,16 +1388,9 @@
       document.getElementById("refurbPrecio").value = eq.precio || 0;
       document.getElementById("refurbEstadoVitrina").value = eq.estado_vitrina || "Disponible";
 
-      const prev = document.getElementById("previewRefurbFoto");
-      const ph = document.getElementById("placeholderRefurbFoto");
-      if (eq.foto_refurbished_url) {
-        prev.src = eq.foto_refurbished_url;
-        prev.classList.remove("hidden");
-        ph.classList.add("hidden");
-      } else {
-        prev.classList.add("hidden");
-        ph.classList.remove("hidden");
-      }
+      const existentes = obtenerFotosRefurb(eq);
+      fotosRefurbItems = existentes.map(url => ({ url, previewUrl: url }));
+      renderPreviewFotosRefurb();
 
       document.getElementById("modalRefurbished").classList.remove("hidden");
       document.getElementById("modalRefurbished").classList.add("flex");
@@ -1314,24 +1400,29 @@
       e.preventDefault();
       const btn = document.getElementById("btnGuardarRefurb");
       btn.disabled = true;
-      btn.textContent = "Guardando ficha...";
+      btn.textContent = "Guardando ficha y fotos...";
 
       try {
         const codigo = document.getElementById("refurbCodigo").value;
-        const eqActual = equiposCache.find(item => item.codigo === codigo);
-        let fotoRefurbUrl = eqActual ? eqActual.foto_refurbished_url : "";
+        const urlsFinales = [];
 
-        if (fotoRefurbComprimidaBlob) {
-          const fileName = `refurb_${codigo}_${Date.now()}.jpg`;
-          const { error: upErr } = await sb.storage.from("fotos-equipos").upload(fileName, fotoRefurbComprimidaBlob, { contentType: "image/jpeg" });
-          if (!upErr) {
-            const { data: urlData } = sb.storage.from("fotos-equipos").getPublicUrl(fileName);
-            fotoRefurbUrl = urlData.publicUrl;
+        for (let i = 0; i < fotosRefurbItems.length; i++) {
+          const item = fotosRefurbItems[i];
+          if (item.url) {
+            urlsFinales.push(item.url);
+          } else if (item.blob) {
+            const fileName = `refurb_${codigo}_${Date.now()}_${i + 1}.jpg`;
+            const { error: upErr } = await sb.storage.from("fotos-equipos").upload(fileName, item.blob, { contentType: "image/jpeg" });
+            if (!upErr) {
+              const { data: urlData } = sb.storage.from("fotos-equipos").getPublicUrl(fileName);
+              urlsFinales.push(urlData.publicUrl);
+            }
           }
         }
 
         const updates = {
-          foto_refurbished_url: fotoRefurbUrl,
+          foto_refurbished_url: urlsFinales[0] || "",
+          fotos_refurbished: urlsFinales,
           titulo_vitrina: document.getElementById("refurbTitulo").value.trim(),
           especificaciones: document.getElementById("refurbSpecs").value.trim(),
           precio: parseFloat(document.getElementById("refurbPrecio").value || "0"),
@@ -1341,7 +1432,7 @@
         const { error } = await sb.from("equipos").update(updates).eq("codigo", codigo);
         if (error) throw error;
 
-        await registrarAuditoria("ACTUALIZA_REFURBISHED", codigo, `Vitrina actualizada: "${updates.titulo_vitrina}" (${updates.estado_vitrina})`);
+        await registrarAuditoria("ACTUALIZA_REFURBISHED", codigo, `Vitrina actualizada (${urlsFinales.length} fotos): "${updates.titulo_vitrina}" (${updates.estado_vitrina})`);
         cerrarModal("modalRefurbished");
         await cargarTodo();
       } catch (err) {

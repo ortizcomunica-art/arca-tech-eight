@@ -75,7 +75,7 @@
                  class="w-11 h-11 object-contain rounded-xl bg-white/10 p-1.5 border border-white/15 shadow-lg" />
             <div>
               <div class="flex items-center gap-2">
-                <h1 class="font-extrabold text-lg tracking-tight">ARCA <span class="text-orange-400">TECH</span></h1>
+                <h1 class="font-extrabold text-lg tracking-tight">ARCA TECH <span class="text-orange-400">LIVE</span></h1>
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
                   <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> EN VIVO
                 </span>
@@ -1719,4 +1719,223 @@
                   <h3 class="font-bold text-slate-900">${eq.titulo_vitrina || eq.categoria}</h3>
                   ${alerta ? `<span class="text-[10px] bg-red-100 text-red-700 font-bold px-2 py-0.5 rounded-full">+14 DÍAS</span>` : ""}
                 </div>
-                <p class="text
+                <p class="text-xs text-slate-500">Donante: ${eq.donante_nombre} (${eq.donante_curso})</p>
+                ${eq.observaciones_recepcion ? `
+                  <p class="text-xs bg-amber-50 text-amber-900 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-2">
+                    <i class="fa-solid fa-eye mr-1 text-amber-600"></i><strong>Obs:</strong> ${eq.observaciones_recepcion}
+                  </p>
+                ` : ""}
+                ${esRefurb ? `<p class="text-xs text-emerald-700 font-bold mt-1">Vitrina: ${eq.estado_vitrina || 'Disponible'} ${Number(eq.precio) > 0 ? '• $' + Number(eq.precio).toFixed(2) : ''}</p>` : ""}
+                ${eq.acta_recitec ? `<p class="text-xs text-emerald-700 font-bold mt-1">Acta Recitec: ${eq.acta_recitec}</p>` : ""}
+              </div>
+              <div class="space-y-2 pt-2 border-t border-slate-100">
+                <select onchange="cambiarEstadoEquipo('${eq.codigo}', this.value)" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold">
+                  <option ${eq.estado_actual === '1. En Cuarentena' ? 'selected' : ''}>1. En Cuarentena</option>
+                  <option ${eq.estado_actual === '2. En Despiece' ? 'selected' : ''}>2. En Despiece</option>
+                  <option ${eq.estado_actual === '3. Refurbished' ? 'selected' : ''}>3. Refurbished</option>
+                  <option ${eq.estado_actual === '4. Desmantelado' ? 'selected' : ''}>4. Desmantelado</option>
+                  <option ${eq.estado_actual === '5. Entregado a Recitec' ? 'selected' : ''}>5. Entregado a Recitec</option>
+                </select>
+                ${esRefurb ? `
+                  <button onclick="abrirModalRefurbished('${eq.codigo}')" class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Editar Ficha Vitrina
+                  </button>
+                ` : ""}
+                <button onclick="abrirModalNuevaPieza('${eq.codigo}')" class="w-full py-2 bg-orange-50 hover:bg-orange-100 text-orange-700 font-bold rounded-xl text-xs transition">
+                  <i class="fa-solid fa-screwdriver-wrench mr-1"></i> Extraer Pieza al Arca
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.cambiarEstadoEquipo = async (codigo, nuevoEstado) => {
+      await sb.from("equipos").update({ estado_actual: nuevoEstado }).eq("codigo", codigo);
+      await registrarAuditoria("CAMBIO_ESTADO", codigo, `Estado actualizado a: ${nuevoEstado}`);
+      await cargarTodo();
+      if (nuevoEstado === "3. Refurbished") {
+        abrirModalRefurbished(codigo);
+      }
+    };
+
+    // --- MODAL INTERNO REFURBISHED ---
+    window.abrirModalRefurbished = (codigo) => {
+      const eq = equiposCache.find(e => e.codigo === codigo);
+      if (!eq) return;
+
+      document.getElementById("refurbCodigo").value = eq.codigo;
+      document.getElementById("refurbCodigoBadge").textContent = eq.codigo;
+      document.getElementById("refurbTitulo").value = eq.titulo_vitrina || `${eq.categoria} Reacondicionado`;
+      document.getElementById("refurbSpecs").value = eq.especificaciones || "";
+      document.getElementById("refurbPrecio").value = eq.precio || 0;
+      document.getElementById("refurbEstadoVitrina").value = eq.estado_vitrina || "Disponible";
+
+      const existentes = obtenerFotosRefurb(eq);
+      fotosRefurbItems = existentes.map(url => ({ url, previewUrl: url }));
+      renderPreviewFotosRefurb();
+
+      document.getElementById("modalRefurbished").classList.remove("hidden");
+      document.getElementById("modalRefurbished").classList.add("flex");
+    };
+
+    document.getElementById("formRefurbished").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnGuardarRefurb");
+      btn.disabled = true;
+      btn.textContent = "Guardando ficha y fotos...";
+
+      try {
+        const codigo = document.getElementById("refurbCodigo").value;
+        const urlsFinales = [];
+
+        for (let i = 0; i < fotosRefurbItems.length; i++) {
+          const item = fotosRefurbItems[i];
+          if (item.url) {
+            urlsFinales.push(item.url);
+          } else if (item.blob) {
+            const fileName = `refurb_${codigo}_${Date.now()}_${i + 1}.jpg`;
+            const { error: upErr } = await sb.storage.from("fotos-equipos").upload(fileName, item.blob, { contentType: "image/jpeg" });
+            if (!upErr) {
+              const { data: urlData } = sb.storage.from("fotos-equipos").getPublicUrl(fileName);
+              urlsFinales.push(urlData.publicUrl);
+            }
+          }
+        }
+
+        const updates = {
+          foto_refurbished_url: urlsFinales[0] || "",
+          fotos_refurbished: urlsFinales,
+          titulo_vitrina: document.getElementById("refurbTitulo").value.trim(),
+          especificaciones: document.getElementById("refurbSpecs").value.trim(),
+          precio: parseFloat(document.getElementById("refurbPrecio").value || "0"),
+          estado_vitrina: document.getElementById("refurbEstadoVitrina").value
+        };
+
+        const { error } = await sb.from("equipos").update(updates).eq("codigo", codigo);
+        if (error) throw error;
+
+        await registrarAuditoria("ACTUALIZA_REFURBISHED", codigo, `Vitrina actualizada (${urlsFinales.length} fotos): "${updates.titulo_vitrina}" (${updates.estado_vitrina})`);
+        cerrarModal("modalRefurbished");
+        await cargarTodo();
+      } catch (err) {
+        alert("Error al guardar ficha: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Publicar en Vitrina";
+      }
+    });
+
+    window.abrirModalRecitec = async () => {
+      const acta = prompt("Número de Acta de Disposición Final de Recitec (cerrará todos los equipos en '4. Desmantelado'):");
+      if (!acta) return;
+      const listos = equiposCache.filter(e => e.estado_actual === "4. Desmantelado");
+      if (!listos.length) return alert("No hay equipos en estado '4. Desmantelado'.");
+      await sb.from("equipos").update({ estado_actual: "5. Entregado a Recitec", acta_recitec: acta.trim() }).eq("estado_actual", "4. Desmantelado");
+      await registrarAuditoria("ENTREGA_RECITEC", acta.trim(), `Entregados ${listos.length} equipos con Acta #${acta.trim()}`);
+      await cargarTodo();
+    };
+
+    // --- ARCA & MAKER STORE ---
+    window.abrirModalNuevaPieza = (origenId) => {
+      document.getElementById("piezaOrigenId").value = origenId;
+      document.getElementById("lblOrigenPieza").textContent = origenId;
+      document.getElementById("modalPieza").classList.remove("hidden");
+      document.getElementById("modalPieza").classList.add("flex");
+    };
+    window.cerrarModal = (id) => { document.getElementById(id).classList.add("hidden"); document.getElementById(id).classList.remove("flex"); };
+
+    document.getElementById("formPieza").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = {
+        nombre: document.getElementById("piezaNombre").value.trim(),
+        categoria: document.getElementById("piezaCategoria").value,
+        equipo_origen_id: document.getElementById("piezaOrigenId").value,
+        gaveta: document.getElementById("piezaGaveta").value.trim().toUpperCase(),
+        cantidad_disponible: parseInt(document.getElementById("piezaCantidad").value, 10),
+        probado_ok: document.getElementById("piezaProbado").checked
+      };
+      await sb.from("componentes").insert(data);
+      await registrarAuditoria("RESCATE_PIEZA", data.equipo_origen_id, `+${data.cantidad_disponible} ${data.nombre} en Gaveta ${data.gaveta}`);
+      e.target.reset();
+      cerrarModal("modalPieza");
+      await cargarTodo();
+    });
+
+    document.getElementById("buscarPieza").addEventListener("input", renderComponentes);
+
+    function renderComponentes() {
+      const q = document.getElementById("buscarPieza").value.toLowerCase();
+      const filtrados = componentesCache.filter(c =>
+        c.nombre.toLowerCase().includes(q) ||
+        c.gaveta.toLowerCase().includes(q) ||
+        (c.categoria || "").toLowerCase().includes(q) ||
+        c.equipo_origen_id.toLowerCase().includes(q)
+      );
+      document.getElementById("gridComponentes").innerHTML = filtrados.map(c => `
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-lg">Gaveta ${c.gaveta}</span>
+              <span class="text-xs font-bold ${c.probado_ok ? 'text-emerald-600' : 'text-amber-600'}">${c.probado_ok ? 'Verificado OK' : 'Por verificar'}</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">${c.nombre}</h4>
+            <p class="text-xs text-slate-500">${c.categoria} • Origen: <strong>${c.equipo_origen_id}</strong></p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+            <span class="text-sm font-extrabold text-slate-800">Stock: ${c.cantidad_disponible}</span>
+            <button ${c.cantidad_disponible <= 0 ? 'disabled' : ''} onclick="abrirModalSalida(${c.id}, '${c.nombre.replace(/'/g, "")}', ${c.cantidad_disponible})"
+              class="px-3 py-2 bg-slate-900 disabled:bg-slate-300 text-white rounded-xl text-xs font-bold">Entregar / Usar</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.abrirModalSalida = (id, nombre, stock) => {
+      document.getElementById("salidaCompId").value = id;
+      document.getElementById("salidaCant").max = stock;
+      document.getElementById("lblSalidaPieza").textContent = `${nombre} (Disponible: ${stock})`;
+      document.getElementById("modalSalida").classList.remove("hidden");
+      document.getElementById("modalSalida").classList.add("flex");
+    };
+
+    document.getElementById("formSalida").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = Number(document.getElementById("salidaCompId").value);
+      const cant = parseInt(document.getElementById("salidaCant").value, 10);
+      const est = document.getElementById("salidaEstudiante").value.trim();
+      const proy = document.getElementById("salidaProyecto").value.trim();
+      const comp = componentesCache.find(c => c.id === id);
+      if (!comp || cant > comp.cantidad_disponible) return alert("Stock insuficiente.");
+
+      await sb.from("componentes").update({ cantidad_disponible: comp.cantidad_disponible - cant }).eq("id", id);
+      await registrarAuditoria("SALIDA_MAKER_STORE", comp.equipo_origen_id, `Entrega de ${cant}x ${comp.nombre} a ${est} para proyecto "${proy}"`);
+      e.target.reset();
+      cerrarModal("modalSalida");
+      await cargarTodo();
+    });
+
+    // --- AUDITORÍA Y EXCEL ---
+    function renderAuditoria() {
+      document.getElementById("tablaAuditoria").innerHTML = auditoriaCache.map(a => `
+        <tr>
+          <td class="p-3 whitespace-nowrap text-slate-500">${new Date(a.fecha).toLocaleString("es-EC")}</td>
+          <td class="p-3 font-bold">${a.tipo}</td>
+          <td class="p-3 font-mono text-orange-600">${a.referencia_id}</td>
+          <td class="p-3">${a.detalle}</td>
+          <td class="p-3 font-semibold">${a.usuario_nombre}</td>
+        </tr>
+      `).join("");
+    }
+
+    window.exportarExcel = () => {
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(equiposCache), "Equipos_RAEE");
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(componentesCache), "Arca_Componentes");
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(auditoriaCache), "Auditoria_Inmutable");
+      XLSX.writeFile(wb, `ArcaTech_EightAcademy_${new Date().toISOString().slice(0,10)}.xlsx`);
+    };
+  </script>
+</body>
+</html>

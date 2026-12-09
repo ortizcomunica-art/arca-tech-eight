@@ -166,7 +166,6 @@
 
       <!-- SUB-VISTA PÚBLICA B: QUIÉNES SOMOS Y PROCESO -->
       <main id="pub-sec-nosotros" class="pub-section hidden relative z-10 max-w-6xl mx-auto px-4 py-8 space-y-12">
-        <!-- Hero Quiénes Somos -->
         <section class="bg-slate-900/75 backdrop-blur-md border border-white/10 rounded-3xl p-6 md:p-10 shadow-2xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div class="space-y-4">
             <span class="inline-block text-xs font-extrabold uppercase tracking-wider bg-orange-500/20 text-orange-400 border border-orange-500/30 px-3 py-1 rounded-full">
@@ -202,7 +201,6 @@
           </div>
         </section>
 
-        <!-- Pilares: Por qué Arca Tech, Método Eight e Incentivo Comunitario -->
         <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div class="bg-slate-900/75 backdrop-blur-md border border-white/10 rounded-3xl p-6 space-y-3 shadow-xl">
             <div class="w-11 h-11 rounded-2xl bg-orange-500/20 border border-orange-500/30 flex items-center justify-center text-orange-400 text-lg">
@@ -235,7 +233,6 @@
           </div>
         </section>
 
-        <!-- Qué Hacemos: Proceso en 3 Tarjetas Visuales -->
         <section class="space-y-6">
           <div class="text-center max-w-2xl mx-auto space-y-2">
             <p class="text-xs font-extrabold uppercase tracking-widest text-blue-400">¿Qué Hacemos?</p>
@@ -315,7 +312,6 @@
           </div>
         </div>
 
-        <!-- BLOQUE 1: VITRINA REFURBISHED -->
         <section class="space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-xl font-black text-white flex items-center gap-2">
@@ -328,7 +324,6 @@
           </div>
         </section>
 
-        <!-- BLOQUE 2: COMPONENTES DEL ARCA -->
         <section class="space-y-4 pt-4 border-t border-white/10">
           <div class="flex items-center justify-between">
             <h3 class="text-xl font-black text-white flex items-center gap-2">
@@ -351,7 +346,7 @@
     </footer>
   </div>
 
-  <!-- MODAL PÚBLICO: GALERÍA ANTES VS DESPUÉS (HASTA 3 FOTOS POR ETAPA) -->
+  <!-- MODAL PÚBLICO: GALERÍA ANTES VS DESPUÉS -->
   <div id="modalDetallePublico" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50 overflow-y-auto">
     <div class="bg-slate-900 border border-white/15 text-white rounded-3xl max-w-xl w-full p-6 space-y-4 shadow-2xl my-8">
       <div class="flex items-center justify-between">
@@ -474,7 +469,7 @@
         </div>
       </section>
 
-      <!-- 2. RECEPCIÓN DE EQUIPOS (HASTA 3 FOTOS) -->
+      <!-- 2. RECEPCIÓN DE EQUIPOS -->
       <section id="sec-recepcion" class="tab-section hidden">
         <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 max-w-2xl mx-auto">
           <h2 class="text-xl font-bold text-slate-900 mb-1">Recepción de Equipo RAEE</h2>
@@ -505,8 +500,61 @@
               </div>
               <div>
                 <label class="block text-sm font-bold text-slate-700 mb-1">3. Curso o Área *</label>
-                <input type="text" id="recCurso" required placeholder="Ej. 9NO A / Sistemas"
-                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base" />
+                <select id="recCurso" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base bg-white">
+                  <option value="" disabled selected>Selecciona un curso o área...</option>
+                  <optgroup label="Inicial / Kids">
+                    <option value="Kids A">Kids A</option>
+                    <option value="Kids B">Kids B</option>
+                  </optgroup>
+                  <optgroup label="Educación General Básica (EGB)">
+                    <option value="1ro EGB A">1ro EGB A</option>
+                    <option value="1ro EGB B">1ro EGB B</option>
+                    <option value="1ro EGB C">1ro EGB C</option>
+                    <option value="2do EGB A">2do EGB A</option>
+                    <option value="2do EGB B">2do EGB B</option>
+                    <option value="2do EGB C">2do EGB C</option>
+                    <option value="3ro EGB A">3ro EGB A</option>
+                    <option value="3ro EGB B">3ro EGB B</option>
+                    <option value="3ro EGB C">3ro EGB C</option>
+                    <option value="4to EGB A">4to EGB A</option>
+                    <option value="4to EGB B">4to EGB B</option>
+                    <option value="4to EGB C">4to EGB C</option>
+                    <option value="5to EGB A">5to EGB A</option>
+                    <option value="5to EGB B">5to EGB B</option>
+                    <option value="5to EGB C">5to EGB C</option>
+                    <option value="6to EGB A">6to EGB A</option>
+                    <option value="6to EGB B">6to EGB B</option>
+                    <option value="6to EGB C">6to EGB C</option>
+                    <option value="7mo EGB A">7mo EGB A</option>
+                    <option value="7mo EGB B">7mo EGB B</option>
+                    <option value="7mo EGB C">7mo EGB C</option>
+                    <option value="8vo EGB A">8vo EGB A</option>
+                    <option value="8vo EGB B">8vo EGB B</option>
+                    <option value="8vo EGB C">8vo EGB C</option>
+                    <option value="9no EGB A">9no EGB A</option>
+                    <option value="9no EGB B">9no EGB B</option>
+                    <option value="9no EGB C">9no EGB C</option>
+                    <option value="10mo EGB A">10mo EGB A</option>
+                    <option value="10mo EGB B">10mo EGB B</option>
+                    <option value="10mo EGB C">10mo EGB C</option>
+                  </optgroup>
+                  <optgroup label="Bachillerato General Unificado (BGU)">
+                    <option value="1ro BGU A">1ro BGU A</option>
+                    <option value="1ro BGU B">1ro BGU B</option>
+                    <option value="1ro BGU C">1ro BGU C</option>
+                    <option value="1ro BGU D">1ro BGU D</option>
+                    <option value="2do BGU A">2do BGU A</option>
+                    <option value="2do BGU B">2do BGU B</option>
+                    <option value="2do BGU C">2do BGU C</option>
+                    <option value="3ro BGU A">3ro BGU A</option>
+                    <option value="3ro BGU B">3ro BGU B</option>
+                    <option value="3ro BGU C">3ro BGU C</option>
+                  </optgroup>
+                  <optgroup label="Comunidad Institucional">
+                    <option value="Docentes / Administrativo">Docentes / Administrativo</option>
+                    <option value="Familia / Externo">Familia / Externo</option>
+                  </optgroup>
+                </select>
               </div>
             </div>
 
@@ -520,7 +568,7 @@
                   <option>Juguete RC / Electrónico</option>
                   <option>Router / Red</option>
                   <option>Periférico / DVD</option>
-                  <option>Otro</option>
+                  <option value="Otro">Otro (especificar)</option>
                 </select>
               </div>
               <div>
@@ -536,6 +584,25 @@
                   <option value="Descarte directo">Descarte directo</option>
                 </select>
               </div>
+            </div>
+
+            <!-- Campo condicional si selecciona "Otro" -->
+            <div id="boxOtroAparato" class="hidden bg-orange-50 border border-orange-200 rounded-xl p-4">
+              <label class="block text-sm font-bold text-orange-800 mb-1">
+                <i class="fa-solid fa-pen-to-square mr-1"></i> ¿Qué aparato es? *
+              </label>
+              <input type="text" id="recOtroNombre" placeholder="Ej. Plancha de ropa, Licuadora, Monitor CRT, Parlante..."
+                class="w-full px-4 py-2.5 rounded-xl border border-orange-300 bg-white text-base outline-none focus:ring-2 focus:ring-orange-500" />
+            </div>
+
+            <!-- Observaciones visuales al recibir -->
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1">
+                7. Diagnóstico Visual / Observaciones de Recepción
+              </label>
+              <textarea id="recObservaciones" rows="2"
+                placeholder="Ej. Cable de poder roto, carcasa completa, le falta la tapa trasera, enciende pero no imprime..."
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-orange-500"></textarea>
             </div>
 
             <button type="submit" id="btnGuardarEquipo" class="w-full touch-btn bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg rounded-xl shadow-lg transition">
@@ -610,7 +677,7 @@
     </main>
   </div>
 
-  <!-- MODAL INTERNO: EDITAR FICHA VITRINA REFURBISHED (HASTA 3 FOTOS) -->
+  <!-- MODAL INTERNO: EDITAR FICHA VITRINA REFURBISHED -->
   <div id="modalRefurbished" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50 overflow-y-auto">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 my-8">
       <div class="flex items-center justify-between">
@@ -754,6 +821,21 @@
       return eq.foto_refurbished_url ? [eq.foto_refurbished_url] : [];
     }
 
+    // Mostrar/ocultar campo "Otro aparato" en Recepción
+    document.getElementById("recCategoria").addEventListener("change", (e) => {
+      const box = document.getElementById("boxOtroAparato");
+      const inputOtro = document.getElementById("recOtroNombre");
+      if (e.target.value === "Otro") {
+        box.classList.remove("hidden");
+        inputOtro.required = true;
+        inputOtro.focus();
+      } else {
+        box.classList.add("hidden");
+        inputOtro.required = false;
+        inputOtro.value = "";
+      }
+    });
+
     // --- NAVEGACIÓN ENTRE PORTAL PÚBLICO Y LOGIN ---
     window.mostrarLogin = () => {
       document.getElementById("publicRankingScreen").classList.add("hidden");
@@ -783,7 +865,7 @@
     // --- CARGA Y RENDERIZADO DEL PORTAL PÚBLICO EN VIVO ---
     async function cargarDatosPublicos() {
       const [eqRes, compRes] = await Promise.all([
-        sb.from("equipos").select("codigo, foto_url, fotos_recepcion, foto_refurbished_url, fotos_refurbished, donante_curso, categoria, peso_kg, estado_actual, titulo_vitrina, especificaciones, precio, estado_vitrina, fecha_ingreso").order("id", { ascending: false }),
+        sb.from("equipos").select("codigo, foto_url, fotos_recepcion, foto_refurbished_url, fotos_refurbished, donante_curso, categoria, observaciones_recepcion, peso_kg, estado_actual, titulo_vitrina, especificaciones, precio, estado_vitrina, fecha_ingreso").order("id", { ascending: false }),
         sb.from("componentes").select("*").gt("cantidad_disponible", 0).order("id", { ascending: false })
       ]);
 
@@ -807,10 +889,11 @@
 
       const mapaCursos = {};
       data.forEach(e => {
-        const curso = (e.donante_curso || "General").trim().toUpperCase();
-        if (!mapaCursos[curso]) mapaCursos[curso] = { curso, kg: 0, equipos: 0 };
-        mapaCursos[curso].kg += Number(e.peso_kg || 0);
-        mapaCursos[curso].equipos += 1;
+        const curso = (e.donante_curso || "General").trim();
+        const clave = curso.toUpperCase();
+        if (!mapaCursos[clave]) mapaCursos[clave] = { curso, kg: 0, equipos: 0 };
+        mapaCursos[clave].kg += Number(e.peso_kg || 0);
+        mapaCursos[clave].equipos += 1;
       });
 
       const ranking = Object.values(mapaCursos).sort((a, b) => b.kg - a.kg);
@@ -1010,6 +1093,13 @@
           </div>
         </div>
 
+        ${eq.observaciones_recepcion ? `
+          <div class="bg-white/5 rounded-xl p-3">
+            <p class="text-[11px] font-bold text-slate-400">Estado al recibirlo:</p>
+            <p class="text-xs text-slate-200">${eq.observaciones_recepcion}</p>
+          </div>
+        ` : ""}
+
         <div class="bg-white/5 rounded-xl p-3 space-y-1">
           <p class="text-xs font-bold text-orange-400">Especificaciones Técnicas:</p>
           <p class="text-xs text-slate-200">${eq.especificaciones || "Revisado y optimizado por el equipo Arca Tech."}</p>
@@ -1208,7 +1298,7 @@
       renderPreviewFotosRefurb();
     });
 
-    // --- REGISTRAR EQUIPO (SUBE HASTA 3 FOTOS) ---
+    // --- REGISTRAR EQUIPO (SUBE HASTA 3 FOTOS + OTRO + OBSERVACIONES) ---
     document.getElementById("formRecepcion").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("btnGuardarEquipo");
@@ -1226,6 +1316,11 @@
           }
         }
 
+        const catSeleccionada = document.getElementById("recCategoria").value;
+        const otroNombre = document.getElementById("recOtroNombre").value.trim();
+        const categoriaFinal = catSeleccionada === "Otro" && otroNombre ? otroNombre : catSeleccionada;
+        const observaciones = document.getElementById("recObservaciones").value.trim();
+
         const estadoInicial = document.getElementById("recEstadoInicial").value;
         const estadoActual = estadoInicial === "Descarte directo" ? "4. Desmantelado" : "1. En Cuarentena";
 
@@ -1233,8 +1328,9 @@
           foto_url: urlsSubidas[0] || "",
           fotos_recepcion: urlsSubidas,
           donante_nombre: document.getElementById("recDonante").value.trim(),
-          donante_curso: document.getElementById("recCurso").value.trim(),
-          categoria: document.getElementById("recCategoria").value,
+          donante_curso: document.getElementById("recCurso").value,
+          categoria: categoriaFinal,
+          observaciones_recepcion: observaciones,
           peso_kg: parseFloat(document.getElementById("recPeso").value),
           estado_inicial: estadoInicial,
           estado_actual: estadoActual,
@@ -1243,10 +1339,16 @@
 
         if (error) throw error;
 
-        await registrarAuditoria("INGRESO_EQUIPO", nuevoEq.codigo, `Ingreso de ${nuevoEq.categoria} (${nuevoEq.peso_kg} kg, ${urlsSubidas.length} fotos) donado por ${nuevoEq.donante_nombre}`);
+        await registrarAuditoria(
+          "INGRESO_EQUIPO",
+          nuevoEq.codigo,
+          `Ingreso de ${nuevoEq.categoria} (${nuevoEq.peso_kg} kg, ${urlsSubidas.length} fotos) donado por ${nuevoEq.donante_nombre} (${nuevoEq.donante_curso})${observaciones ? ' — Obs: ' + observaciones : ''}`
+        );
         alert(`¡Equipo registrado con ${urlsSubidas.length} foto(s)!\n\nEscribe este código en el equipo:\n${nuevoEq.codigo}`);
 
         e.target.reset();
+        document.getElementById("boxOtroAparato").classList.add("hidden");
+        document.getElementById("recOtroNombre").required = false;
         fotosRecepcionBlobs = [];
         renderPreviewFotosRecepcion();
         await cargarTodo();
@@ -1311,17 +1413,19 @@
 
       const porCurso = {};
       equiposCache.forEach(e => {
-        const k = (e.donante_curso || "General").trim().toUpperCase();
-        porCurso[k] = (porCurso[k] || 0) + Number(e.peso_kg || 0);
+        const nombreCurso = (e.donante_curso || "General").trim();
+        const k = nombreCurso.toUpperCase();
+        if (!porCurso[k]) porCurso[k] = { nombre: nombreCurso, kg: 0 };
+        porCurso[k].kg += Number(e.peso_kg || 0);
       });
-      const ordenado = Object.entries(porCurso).sort((a, b) => b[1] - a[1]).slice(0, 6);
-      const maxKg = ordenado[0] ? ordenado[0][1] : 1;
+      const ordenado = Object.values(porCurso).sort((a, b) => b.kg - a.kg).slice(0, 6);
+      const maxKg = ordenado[0] ? ordenado[0].kg : 1;
 
       document.getElementById("rankingCursos").innerHTML = ordenado.length
-        ? ordenado.map(([curso, kg]) => `
+        ? ordenado.map((item) => `
           <div>
-            <div class="flex justify-between font-semibold mb-1"><span>${curso}</span><span class="text-orange-600">${kg.toFixed(1)} kg</span></div>
-            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden"><div class="bg-slate-800 h-2.5 rounded-full" style="width:${(kg / maxKg) * 100}%"></div></div>
+            <div class="flex justify-between font-semibold mb-1"><span>${item.nombre}</span><span class="text-orange-600">${item.kg.toFixed(1)} kg</span></div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden"><div class="bg-slate-800 h-2.5 rounded-full" style="width:${(item.kg / maxKg) * 100}%"></div></div>
           </div>
         `).join("")
         : "Sin donaciones registradas todavía.";
@@ -1369,6 +1473,11 @@
                   ${alerta ? `<span class="text-[10px] bg-red-100 text-red-700 font-bold px-2 py-0.5 rounded-full">+14 DÍAS</span>` : ""}
                 </div>
                 <p class="text-xs text-slate-500">Donante: ${eq.donante_nombre} (${eq.donante_curso})</p>
+                ${eq.observaciones_recepcion ? `
+                  <p class="text-xs bg-amber-50 text-amber-900 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-2">
+                    <i class="fa-solid fa-eye mr-1 text-amber-600"></i><strong>Obs:</strong> ${eq.observaciones_recepcion}
+                  </p>
+                ` : ""}
                 ${esRefurb ? `<p class="text-xs text-emerald-700 font-bold mt-1">Vitrina: ${eq.estado_vitrina || 'Disponible'} ${Number(eq.precio) > 0 ? '• $' + Number(eq.precio).toFixed(2) : ''}</p>` : ""}
                 ${eq.acta_recitec ? `<p class="text-xs text-emerald-700 font-bold mt-1">Acta Recitec: ${eq.acta_recitec}</p>` : ""}
               </div>
@@ -1404,7 +1513,7 @@
       }
     };
 
-    // --- MODAL INTERNO REFURBISHED (HASTA 3 FOTOS) ---
+    // --- MODAL INTERNO REFURBISHED ---
     window.abrirModalRefurbished = (codigo) => {
       const eq = equiposCache.find(e => e.codigo === codigo);
       if (!eq) return;

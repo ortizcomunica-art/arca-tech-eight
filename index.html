@@ -65,17 +65,14 @@
     <div class="orb w-80 h-80 bg-blue-600 bottom-10 -right-16" style="animation-delay: -4s;"></div>
 
     <div>
-      <!-- Barra Superior Pública -->
       <header class="relative z-20 border-b border-white/10 bg-slate-950/80 backdrop-blur-md sticky top-0">
         <div class="max-w-6xl mx-auto px-4 py-3 grid grid-cols-1 md:grid-cols-3 items-center gap-3">
-          
-          <!-- Izquierda: Logo Arca Tech y título -->
           <div class="flex items-center justify-center md:justify-start gap-3">
             <img src="./LOGO-AT.png" onerror="this.onerror=null; this.src='./LOGO-AT.PNG';" alt="Arca Tech"
                  class="w-11 h-11 object-contain rounded-xl bg-white/10 p-1.5 border border-white/15 shadow-lg" />
             <div>
               <div class="flex items-center gap-2">
-                <h1 class="font-extrabold text-lg tracking-tight">ARCA <span class="text-orange-400">TECH</span></h1>
+                <h1 class="font-extrabold text-lg tracking-tight">ARCA TECH <span class="text-orange-400">LIVE</span></h1>
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
                   <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> EN VIVO
                 </span>
@@ -84,13 +81,11 @@
             </div>
           </div>
 
-          <!-- Centro: Logo Eight Academy -->
           <div class="flex justify-center">
             <img src="./LOGO-EA-B.png" onerror="this.onerror=null; this.src='./LOGO-EA-B.PNG';" alt="Eight Academy"
                  class="h-12 md:h-14 object-contain" />
           </div>
 
-          <!-- Derecha: Botón Acceso -->
           <div class="flex justify-center md:justify-end">
             <button onclick="mostrarLogin()" class="px-4 py-2.5 bg-white/10 hover:bg-orange-500 text-white border border-white/15 rounded-xl text-xs font-bold transition flex items-center gap-2">
               <i class="fa-solid fa-lock"></i> Acceso Gestores / Admin
@@ -98,7 +93,6 @@
           </div>
         </div>
 
-        <!-- Sub-navegación Pública -->
         <div class="border-t border-white/10 bg-slate-900/60">
           <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-center md:justify-start gap-2 overflow-x-auto">
             <button data-pubtab="arena" onclick="cambiarTabPublica('arena')"
@@ -361,9 +355,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- LIGHTBOX A PANTALLA COMPLETA (AMPLIAR FOTOS EN MÓVIL, TABLET Y PC)    -->
-  <!-- ===================================================================== -->
+  <!-- LIGHTBOX A PANTALLA COMPLETA -->
   <div id="modalLightbox" onclick="if(event.target === this) cerrarLightbox()"
        class="fixed inset-0 bg-black/95 backdrop-blur-md hidden flex-col justify-between p-4 z-[60] select-none">
     <div class="flex items-center justify-between gap-3 max-w-5xl w-full mx-auto pt-1">
@@ -714,7 +706,156 @@
     </main>
   </div>
 
-  <!-- MODAL GUÍA DEWEY DE CLASIFICACIÓN (CONSULTA RÁPIDA EN TALLER) -->
+  <!-- MODAL ADMIN: EDITAR RECEPCIÓN DE EQUIPO -->
+  <div id="modalEditarEquipo" class="fixed inset-0 bg-black/65 hidden items-center justify-center p-4 z-50 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 my-8 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900"><i class="fa-solid fa-pen-to-square text-blue-600 mr-2"></i>Editar Datos de Recepción</h3>
+          <p class="text-xs text-slate-500">Corrección administrativa — Quedará registrada en auditoría</p>
+        </div>
+        <span id="editEqBadge" class="text-xs font-black bg-slate-900 text-white px-2.5 py-1 rounded-lg">EA-2026-000</span>
+      </div>
+
+      <form id="formEditarEquipo" class="space-y-3">
+        <input type="hidden" id="editEqCodigo" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nombre del Donante *</label>
+            <input type="text" id="editEqDonante" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Curso o Área *</label>
+            <select id="editEqCurso" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm bg-white">
+              <optgroup label="Inicial / Kids">
+                <option value="Kids A">Kids A</option>
+                <option value="Kids B">Kids B</option>
+              </optgroup>
+              <optgroup label="Educación General Básica (EGB)">
+                <option value="1ro EGB A">1ro EGB A</option><option value="1ro EGB B">1ro EGB B</option><option value="1ro EGB C">1ro EGB C</option>
+                <option value="2do EGB A">2do EGB A</option><option value="2do EGB B">2do EGB B</option><option value="2do EGB C">2do EGB C</option>
+                <option value="3ro EGB A">3ro EGB A</option><option value="3ro EGB B">3ro EGB B</option><option value="3ro EGB C">3ro EGB C</option>
+                <option value="4to EGB A">4to EGB A</option><option value="4to EGB B">4to EGB B</option><option value="4to EGB C">4to EGB C</option>
+                <option value="5to EGB A">5to EGB A</option><option value="5to EGB B">5to EGB B</option><option value="5to EGB C">5to EGB C</option>
+                <option value="6to EGB A">6to EGB A</option><option value="6to EGB B">6to EGB B</option><option value="6to EGB C">6to EGB C</option>
+                <option value="7mo EGB A">7mo EGB A</option><option value="7mo EGB B">7mo EGB B</option><option value="7mo EGB C">7mo EGB C</option>
+                <option value="8vo EGB A">8vo EGB A</option><option value="8vo EGB B">8vo EGB B</option><option value="8vo EGB C">8vo EGB C</option>
+                <option value="9no EGB A">9no EGB A</option><option value="9no EGB B">9no EGB B</option><option value="9no EGB C">9no EGB C</option>
+                <option value="10mo EGB A">10mo EGB A</option><option value="10mo EGB B">10mo EGB B</option><option value="10mo EGB C">10mo EGB C</option>
+              </optgroup>
+              <optgroup label="Bachillerato General Unificado (BGU)">
+                <option value="1ro BGU A">1ro BGU A</option><option value="1ro BGU B">1ro BGU B</option><option value="1ro BGU C">1ro BGU C</option><option value="1ro BGU D">1ro BGU D</option>
+                <option value="2do BGU A">2do BGU A</option><option value="2do BGU B">2do BGU B</option><option value="2do BGU C">2do BGU C</option>
+                <option value="3ro BGU A">3ro BGU A</option><option value="3ro BGU B">3ro BGU B</option><option value="3ro BGU C">3ro BGU C</option>
+              </optgroup>
+              <optgroup label="Comunidad Institucional">
+                <option value="Docentes / Administrativo">Docentes / Administrativo</option>
+                <option value="Familia / Externo">Familia / Externo</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Categoría / Aparato *</label>
+            <input type="text" id="editEqCategoria" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Peso (kg) *</label>
+            <input type="number" step="0.1" min="0.1" id="editEqPeso" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Estado Inicial *</label>
+            <select id="editEqEstadoInicial" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm bg-white">
+              <option value="Para despiece">Para despiece</option>
+              <option value="Funciona">Funciona (Refurbish)</option>
+              <option value="Descarte directo">Descarte directo</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Diagnóstico Visual / Observaciones</label>
+          <textarea id="editEqObservaciones" rows="2" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm"></textarea>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="cerrarModal('modalEditarEquipo')" class="flex-1 py-2.5 bg-slate-200 rounded-xl font-semibold text-sm">Cancelar</button>
+          <button type="submit" class="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-sm">
+            Guardar Cambios
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL ADMIN: EDITAR / DAR DE BAJA PIEZA DEL ARCA -->
+  <div id="modalEditarPieza" class="fixed inset-0 bg-black/65 hidden items-center justify-center p-4 z-50 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 my-8 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900"><i class="fa-solid fa-sliders text-blue-600 mr-2"></i>Editar / Ajustar Stock en Arca</h3>
+          <p class="text-xs text-slate-500">Corrige datos o da de baja unidades dañadas/inexistentes</p>
+        </div>
+        <button onclick="cerrarModal('modalEditarPieza')" class="text-slate-400 hover:text-slate-700 text-lg"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="formEditarPieza" class="space-y-3">
+        <input type="hidden" id="editCompId" />
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nombre y Especificación *</label>
+          <input type="text" id="editCompNombre" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Familia Dewey *</label>
+            <select id="editCompCategoria" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm bg-white">
+              <option value="100 - Motores">100 - Motores</option>
+              <option value="200 - Sensores">200 - Sensores</option>
+              <option value="300 - Energía">300 - Energía</option>
+              <option value="400 - Ventilación">400 - Ventilación</option>
+              <option value="500 - Mecánica">500 - Mecánica</option>
+              <option value="600 - Pantallas/Placas">600 - Pantallas/Placas</option>
+              <option value="700 - Electrónica Discreta">700 - Discreta (R/C/D/T)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Gaveta *</label>
+            <input type="text" id="editCompGaveta" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm uppercase" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 items-center">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Stock Real Disponible *</label>
+            <input type="number" id="editCompCantidad" min="0" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm" />
+          </div>
+          <label class="flex items-center gap-2 text-sm font-medium pt-4">
+            <input type="checkbox" id="editCompProbado" class="w-5 h-5 accent-emerald-600" /> Funcional OK
+          </label>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Motivo del ajuste / baja *</label>
+          <input type="text" id="editCompMotivo" required placeholder="Ej. 2 unidades quemadas al probar / error de conteo"
+            class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm" />
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="cerrarModal('modalEditarPieza')" class="flex-1 py-2.5 bg-slate-200 rounded-xl font-semibold text-sm">Cancelar</button>
+          <button type="submit" class="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-sm">
+            Guardar Ajuste
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL GUÍA DEWEY DE CLASIFICACIÓN -->
   <div id="modalGuiaDewey" class="fixed inset-0 bg-black/65 hidden items-center justify-center p-4 z-50 overflow-y-auto">
     <div class="bg-white rounded-2xl max-w-3xl w-full p-6 space-y-4 my-8 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-200 pb-3">
@@ -962,6 +1103,10 @@
     let lightboxLista = [];
     let lightboxIndice = 0;
     let lightboxTituloTexto = "";
+
+    function esAdmin() {
+      return currentUserProfile && currentUserProfile.rol === "admin";
+    }
 
     function obtenerFotosRecepcion(eq) {
       if (Array.isArray(eq.fotos_recepcion) && eq.fotos_recepcion.length > 0) return eq.fotos_recepcion;
@@ -1692,6 +1837,7 @@
       const lista = estadoFiltroActual === "TODOS" ? equiposCache : equiposCache.filter(e => e.estado_actual === estadoFiltroActual);
       const ahora = Date.now();
       const catorceDias = 14 * 24 * 60 * 60 * 1000;
+      const adminActivo = esAdmin();
 
       document.getElementById("gridEquipos").innerHTML = lista.map(eq => {
         const alerta = eq.estado_actual === "1. En Cuarentena" && (ahora - new Date(eq.fecha_ingreso).getTime()) > catorceDias;
@@ -1744,12 +1890,75 @@
                 <button onclick="abrirModalNuevaPieza('${eq.codigo}')" class="w-full py-2 bg-orange-50 hover:bg-orange-100 text-orange-700 font-bold rounded-xl text-xs transition">
                   <i class="fa-solid fa-screwdriver-wrench mr-1"></i> Extraer Pieza al Arca
                 </button>
+                ${adminActivo ? `
+                  <button onclick="abrirModalEditarEquipo('${eq.codigo}')" class="w-full py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-bold rounded-xl text-xs transition">
+                    <i class="fa-solid fa-pen-to-square mr-1"></i> Admin: Editar Datos de Recepción
+                  </button>
+                ` : ""}
               </div>
             </div>
           </div>
         `;
       }).join("");
     }
+
+    // --- ADMIN: EDITAR RECEPCIÓN ---
+    window.abrirModalEditarEquipo = (codigo) => {
+      if (!esAdmin()) return;
+      const eq = equiposCache.find(e => e.codigo === codigo);
+      if (!eq) return;
+
+      document.getElementById("editEqCodigo").value = eq.codigo;
+      document.getElementById("editEqBadge").textContent = eq.codigo;
+      document.getElementById("editEqDonante").value = eq.donante_nombre || "";
+
+      const selCurso = document.getElementById("editEqCurso");
+      const existeOpcion = Array.from(selCurso.options).some(o => o.value === eq.donante_curso);
+      if (!existeOpcion && eq.donante_curso) {
+        const opt = document.createElement("option");
+        opt.value = eq.donante_curso;
+        opt.textContent = eq.donante_curso;
+        selCurso.appendChild(opt);
+      }
+      selCurso.value = eq.donante_curso || "";
+
+      document.getElementById("editEqCategoria").value = eq.categoria || "";
+      document.getElementById("editEqPeso").value = eq.peso_kg || 0.1;
+      document.getElementById("editEqEstadoInicial").value = eq.estado_inicial || "Para despiece";
+      document.getElementById("editEqObservaciones").value = eq.observaciones_recepcion || "";
+
+      document.getElementById("modalEditarEquipo").classList.remove("hidden");
+      document.getElementById("modalEditarEquipo").classList.add("flex");
+    };
+
+    document.getElementById("formEditarEquipo").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!esAdmin()) return alert("Solo el perfil Administrador puede editar recepciones.");
+
+      const codigo = document.getElementById("editEqCodigo").value;
+      const updates = {
+        donante_nombre: document.getElementById("editEqDonante").value.trim(),
+        donante_curso: document.getElementById("editEqCurso").value,
+        categoria: document.getElementById("editEqCategoria").value.trim(),
+        peso_kg: parseFloat(document.getElementById("editEqPeso").value),
+        estado_inicial: document.getElementById("editEqEstadoInicial").value,
+        observaciones_recepcion: document.getElementById("editEqObservaciones").value.trim()
+      };
+
+      const { error } = await sb.from("equipos").update(updates).eq("codigo", codigo);
+      if (error) {
+        alert("Error al actualizar recepción (verifica las políticas SQL de Admin): " + error.message);
+        return;
+      }
+
+      await registrarAuditoria(
+        "EDICION_ADMIN_RECEPCION",
+        codigo,
+        `Recepción corregida: ${updates.categoria} (${updates.peso_kg} kg) — Donante: ${updates.donante_nombre} (${updates.donante_curso})`
+      );
+      cerrarModal("modalEditarEquipo");
+      await cargarTodo();
+    });
 
     window.cambiarEstadoEquipo = async (codigo, nuevoEstado) => {
       await sb.from("equipos").update({ estado_actual: nuevoEstado }).eq("codigo", codigo);
@@ -1867,6 +2076,7 @@
 
     function renderComponentes() {
       const q = document.getElementById("buscarPieza").value.toLowerCase();
+      const adminActivo = esAdmin();
       const filtrados = componentesCache.filter(c =>
         c.nombre.toLowerCase().includes(q) ||
         c.gaveta.toLowerCase().includes(q) ||
@@ -1883,14 +2093,100 @@
             <h4 class="font-bold text-slate-900 text-base">${c.nombre}</h4>
             <p class="text-xs text-slate-500">${c.categoria} • Origen: <strong>${c.equipo_origen_id}</strong></p>
           </div>
-          <div class="flex items-center justify-between pt-3 border-t border-slate-100">
-            <span class="text-sm font-extrabold text-slate-800">Stock: ${c.cantidad_disponible}</span>
-            <button ${c.cantidad_disponible <= 0 ? 'disabled' : ''} onclick="abrirModalSalida(${c.id}, '${c.nombre.replace(/'/g, "")}', ${c.cantidad_disponible})"
-              class="px-3 py-2 bg-slate-900 disabled:bg-slate-300 text-white rounded-xl text-xs font-bold">Entregar / Usar</button>
+          <div class="space-y-2 pt-3 border-t border-slate-100">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-extrabold text-slate-800">Stock: ${c.cantidad_disponible}</span>
+              <button ${c.cantidad_disponible <= 0 ? 'disabled' : ''} onclick="abrirModalSalida(${c.id}, '${c.nombre.replace(/'/g, "")}', ${c.cantidad_disponible})"
+                class="px-3 py-2 bg-slate-900 disabled:bg-slate-300 text-white rounded-xl text-xs font-bold">Entregar / Usar</button>
+            </div>
+            ${adminActivo ? `
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="abrirModalEditarPieza(${c.id})"
+                  class="py-1.5 px-2 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-xl text-xs font-bold transition">
+                  <i class="fa-solid fa-sliders mr-1"></i> Ajustar / Baja
+                </button>
+                <button onclick="eliminarComponenteAdmin(${c.id})"
+                  class="py-1.5 px-2 bg-red-50 hover:bg-red-600 hover:text-white text-red-700 border border-red-200 rounded-xl text-xs font-bold transition">
+                  <i class="fa-solid fa-trash-can mr-1"></i> Eliminar
+                </button>
+              </div>
+            ` : ""}
           </div>
         </div>
       `).join("");
     }
+
+    // --- ADMIN: EDITAR / DAR DE BAJA / ELIMINAR COMPONENTE ---
+    window.abrirModalEditarPieza = (id) => {
+      if (!esAdmin()) return;
+      const comp = componentesCache.find(c => c.id === id);
+      if (!comp) return;
+
+      document.getElementById("editCompId").value = comp.id;
+      document.getElementById("editCompNombre").value = comp.nombre || "";
+      document.getElementById("editCompCategoria").value = comp.categoria || "100 - Motores";
+      document.getElementById("editCompGaveta").value = comp.gaveta || "";
+      document.getElementById("editCompCantidad").value = comp.cantidad_disponible ?? 0;
+      document.getElementById("editCompProbado").checked = Boolean(comp.probado_ok);
+      document.getElementById("editCompMotivo").value = "";
+
+      document.getElementById("modalEditarPieza").classList.remove("hidden");
+      document.getElementById("modalEditarPieza").classList.add("flex");
+    };
+
+    document.getElementById("formEditarPieza").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!esAdmin()) return alert("Acción exclusiva para Administradores.");
+
+      const id = Number(document.getElementById("editCompId").value);
+      const compAnterior = componentesCache.find(c => c.id === id);
+      const updates = {
+        nombre: document.getElementById("editCompNombre").value.trim(),
+        categoria: document.getElementById("editCompCategoria").value,
+        gaveta: document.getElementById("editCompGaveta").value.trim().toUpperCase(),
+        cantidad_disponible: parseInt(document.getElementById("editCompCantidad").value, 10),
+        probado_ok: document.getElementById("editCompProbado").checked
+      };
+      const motivo = document.getElementById("editCompMotivo").value.trim();
+
+      const { error } = await sb.from("componentes").update(updates).eq("id", id);
+      if (error) {
+        alert("Error al actualizar componente (verifica las políticas SQL de Admin): " + error.message);
+        return;
+      }
+
+      const stockAntes = compAnterior ? compAnterior.cantidad_disponible : "?";
+      await registrarAuditoria(
+        "BAJA_O_AJUSTE_ARCA",
+        compAnterior ? compAnterior.equipo_origen_id : `ID-${id}`,
+        `Ajuste Admin en "${updates.nombre}" (Gaveta ${updates.gaveta}): stock ${stockAntes} → ${updates.cantidad_disponible}. Motivo: ${motivo}`
+      );
+      cerrarModal("modalEditarPieza");
+      await cargarTodo();
+    });
+
+    window.eliminarComponenteAdmin = async (id) => {
+      if (!esAdmin()) return alert("Solo el Administrador puede eliminar registros del Arca.");
+      const comp = componentesCache.find(c => c.id === id);
+      if (!comp) return;
+
+      const motivo = prompt(`Vas a ELIMINAR definitivamente del Arca:\n"${comp.nombre}" (Gaveta ${comp.gaveta}, Stock: ${comp.cantidad_disponible})\n\nEscribe el motivo (ej. Dañado / No existente / Duplicado):`);
+      if (motivo === null) return;
+      if (!motivo.trim()) return alert("Debes indicar un motivo para registrar en la auditoría.");
+
+      const { error } = await sb.from("componentes").delete().eq("id", id);
+      if (error) {
+        alert("No se pudo eliminar (verifica las políticas SQL de Admin): " + error.message);
+        return;
+      }
+
+      await registrarAuditoria(
+        "ELIMINACION_COMPONENTE",
+        comp.equipo_origen_id,
+        `Eliminado "${comp.nombre}" (${comp.cantidad_disponible} uds, Gaveta ${comp.gaveta}). Motivo: ${motivo.trim()}`
+      );
+      await cargarTodo();
+    };
 
     window.abrirModalSalida = (id, nombre, stock) => {
       document.getElementById("salidaCompId").value = id;

@@ -304,7 +304,7 @@
           <div>
             <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Catálogo Abierto en Tiempo Real</span>
             <h2 class="text-2xl md:text-3xl font-black text-white mt-1">Maker Store & Equipos Refurbished</h2>
-            <p class="text-xs md:text-sm text-slate-400 mt-1">Consulta disponibilidad sin iniciar sesión y solicita tus piezas o equipos directamente en el taller de robótica.</p>
+            <p class="text-xs md:text-sm text-slate-400 mt-1">Toca cualquier fotografía para verla ampliada a pantalla completa o consulta disponibilidad en el taller.</p>
           </div>
           <div class="w-full md:w-80">
             <input type="text" id="pubBuscarTienda" placeholder="Buscar laptop, motor, sensor, gaveta..."
@@ -359,6 +359,44 @@
         Cerrar ventana
       </button>
     </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LIGHTBOX A PANTALLA COMPLETA (AMPLIAR FOTOS EN MÓVIL, TABLET Y PC)    -->
+  <!-- ===================================================================== -->
+  <div id="modalLightbox" onclick="if(event.target === this) cerrarLightbox()"
+       class="fixed inset-0 bg-black/95 backdrop-blur-md hidden flex-col justify-between p-4 z-[60] select-none">
+    <!-- Barra superior del visor -->
+    <div class="flex items-center justify-between gap-3 max-w-5xl w-full mx-auto pt-1">
+      <div class="min-w-0">
+        <p id="lbTitulo" class="text-sm md:text-base font-extrabold text-white truncate">Vista Ampliada</p>
+        <p id="lbContador" class="text-xs text-slate-400">Foto 1 de 1</p>
+      </div>
+      <button type="button" onclick="cerrarLightbox()"
+              class="w-11 h-11 rounded-full bg-white/15 hover:bg-red-500 text-white text-xl flex items-center justify-center shrink-0 transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Contenedor central de la imagen completa -->
+    <div class="relative flex-1 flex items-center justify-center my-3 max-w-5xl w-full mx-auto overflow-hidden"
+         onclick="if(event.target === this) cerrarLightbox()">
+      <button type="button" id="lbBtnPrev" onclick="navegarLightbox(-1)"
+              class="hidden absolute left-2 md:left-4 z-10 w-12 h-12 rounded-full bg-slate-900/80 hover:bg-orange-500 text-white border border-white/20 flex items-center justify-center text-lg shadow-lg transition">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <img id="lbImagen" src="" alt="Vista ampliada"
+           class="max-h-[75vh] max-w-full w-auto h-auto object-contain rounded-2xl shadow-2xl" />
+
+      <button type="button" id="lbBtnNext" onclick="navegarLightbox(1)"
+              class="hidden absolute right-2 md:right-4 z-10 w-12 h-12 rounded-full bg-slate-900/80 hover:bg-orange-500 text-white border border-white/20 flex items-center justify-center text-lg shadow-lg transition">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- Tira de miniaturas inferiores -->
+    <div id="lbMiniaturas" class="flex items-center justify-center gap-2 pb-2 overflow-x-auto max-w-5xl w-full mx-auto"></div>
   </div>
 
   <!-- ===================================================================== -->
@@ -812,6 +850,11 @@
     let fotosRecepcionBlobs = [];
     let fotosRefurbItems = [];
 
+    // Estado del visor Lightbox a pantalla completa
+    let lightboxLista = [];
+    let lightboxIndice = 0;
+    let lightboxTituloTexto = "";
+
     function obtenerFotosRecepcion(eq) {
       if (Array.isArray(eq.fotos_recepcion) && eq.fotos_recepcion.length > 0) return eq.fotos_recepcion;
       return eq.foto_url ? [eq.foto_url] : [];
@@ -820,6 +863,91 @@
       if (Array.isArray(eq.fotos_refurbished) && eq.fotos_refurbished.length > 0) return eq.fotos_refurbished;
       return eq.foto_refurbished_url ? [eq.foto_refurbished_url] : [];
     }
+
+    // --- FUNCIONES LIGHTBOX (AMPLIACIÓN DE FOTOS) ---
+    window.abrirLightboxEquipo = (codigo, tipo = "vitrina", indiceInicial = 0) => {
+      const eq = publicEquiposCache.find(e => e.codigo === codigo) || equiposCache.find(e => e.codigo === codigo);
+      if (!eq) return;
+
+      const fotosRef = obtenerFotosRefurb(eq);
+      const fotosRec = obtenerFotosRecepcion(eq);
+      let galeria = [];
+      let etiqueta = "";
+
+      if (tipo === "antes") {
+        galeria = fotosRec;
+        etiqueta = `${eq.codigo} — Antes (Recepción)`;
+      } else if (tipo === "despues") {
+        galeria = fotosRef.length > 0 ? fotosRef : fotosRec;
+        etiqueta = `${eq.codigo} — Después (Refurbished)`;
+      } else {
+        galeria = fotosRef.length > 0 ? fotosRef : fotosRec;
+        etiqueta = `${eq.codigo} • ${eq.titulo_vitrina || eq.categoria}`;
+      }
+
+      if (!galeria.length) return;
+      abrirLightbox(galeria, indiceInicial, etiqueta);
+    };
+
+    window.abrirLightbox = (urls, indice = 0, titulo = "Vista Ampliada") => {
+      if (!urls || !urls.length) return;
+      lightboxLista = urls;
+      lightboxIndice = Math.max(0, Math.min(indice, urls.length - 1));
+      lightboxTituloTexto = titulo;
+
+      const modal = document.getElementById("modalLightbox");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      actualizarVistaLightbox();
+    };
+
+    window.cerrarLightbox = () => {
+      const modal = document.getElementById("modalLightbox");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    };
+
+    window.navegarLightbox = (delta) => {
+      if (lightboxLista.length <= 1) return;
+      lightboxIndice = (lightboxIndice + delta + lightboxLista.length) % lightboxLista.length;
+      actualizarVistaLightbox();
+    };
+
+    function actualizarVistaLightbox() {
+      const total = lightboxLista.length;
+      document.getElementById("lbTitulo").textContent = lightboxTituloTexto;
+      document.getElementById("lbContador").textContent = `Foto ${lightboxIndice + 1} de ${total}`;
+      document.getElementById("lbImagen").src = lightboxLista[lightboxIndice];
+
+      const btnPrev = document.getElementById("lbBtnPrev");
+      const btnNext = document.getElementById("lbBtnNext");
+      if (total > 1) {
+        btnPrev.classList.remove("hidden");
+        btnNext.classList.remove("hidden");
+      } else {
+        btnPrev.classList.add("hidden");
+        btnNext.classList.add("hidden");
+      }
+
+      document.getElementById("lbMiniaturas").innerHTML = total > 1
+        ? lightboxLista.map((url, i) => `
+            <button type="button" onclick="lightboxIndice=${i}; actualizarVistaLightbox();"
+              class="w-14 h-14 rounded-xl overflow-hidden border-2 shrink-0 transition ${i === lightboxIndice ? 'border-orange-400 scale-105' : 'border-white/25 opacity-60 hover:opacity-100'}">
+              <img src="${url}" class="w-full h-full object-cover" />
+            </button>
+          `).join("")
+        : "";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const modal = document.getElementById("modalLightbox");
+      if (modal.classList.contains("hidden")) return;
+      if (e.key === "Escape") cerrarLightbox();
+      if (e.key === "ArrowLeft") navegarLightbox(-1);
+      if (e.key === "ArrowRight") navegarLightbox(1);
+    });
 
     // Mostrar/ocultar campo "Otro aparato" en Recepción
     document.getElementById("recCategoria").addEventListener("change", (e) => {
@@ -978,18 +1106,30 @@
           return `
             <div class="bg-slate-900/80 backdrop-blur-md border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between shadow-xl hover:border-emerald-400/40 transition">
               <div>
-                <div class="h-48 bg-slate-800 relative">
+                <div class="h-52 bg-slate-800 relative group">
                   ${fotoPrincipal
-                    ? `<img id="cardImg_${eq.codigo}" src="${fotoPrincipal}" class="w-full h-full object-cover transition" />`
+                    ? `<img id="cardImg_${eq.codigo}" data-idx="0"
+                            onclick="abrirLightboxEquipo('${eq.codigo}', 'vitrina', Number(this.dataset.idx || 0))"
+                            src="${fotoPrincipal}"
+                            title="Toca para ampliar foto"
+                            class="w-full h-full object-cover cursor-zoom-in transition duration-300 group-hover:scale-105" />`
                     : `<div class="w-full h-full flex items-center justify-center text-slate-500 text-4xl"><i class="fa-solid fa-laptop"></i></div>`}
-                  <span class="absolute top-3 left-3 bg-slate-950/85 text-white text-xs font-black px-3 py-1 rounded-lg">${eq.codigo}</span>
-                  <span class="absolute top-3 right-3 ${estadoV === 'Disponible' ? 'bg-emerald-400 text-slate-950' : 'bg-amber-400 text-slate-950'} text-xs font-black px-3 py-1 rounded-full">
+                  <span class="absolute top-3 left-3 bg-slate-950/85 text-white text-xs font-black px-3 py-1 rounded-lg pointer-events-none">${eq.codigo}</span>
+                  <span class="absolute top-3 right-3 ${estadoV === 'Disponible' ? 'bg-emerald-400 text-slate-950' : 'bg-amber-400 text-slate-950'} text-xs font-black px-3 py-1 rounded-full pointer-events-none">
                     ${estadoV}
                   </span>
+                  ${fotoPrincipal ? `
+                    <button type="button"
+                      onclick="abrirLightboxEquipo('${eq.codigo}', 'vitrina', Number(document.getElementById('cardImg_${eq.codigo}').dataset.idx || 0))"
+                      class="absolute bottom-2 left-2 bg-slate-950/80 hover:bg-orange-500 hover:text-slate-950 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl backdrop-blur-sm border border-white/15 flex items-center gap-1.5 transition">
+                      <i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar
+                    </button>
+                  ` : ""}
                   ${galeria.length > 1 ? `
                     <div class="absolute bottom-2 right-2 flex gap-1.5 bg-slate-950/75 p-1 rounded-xl backdrop-blur-sm">
-                      ${galeria.map((url) => `
-                        <button type="button" onclick="document.getElementById('cardImg_${eq.codigo}').src='${url}'"
+                      ${galeria.map((url, idx) => `
+                        <button type="button"
+                          onclick="event.stopPropagation(); const img=document.getElementById('cardImg_${eq.codigo}'); img.src='${url}'; img.dataset.idx='${idx}';"
                           class="w-8 h-8 rounded-lg overflow-hidden border border-white/30 hover:border-emerald-400 transition">
                           <img src="${url}" class="w-full h-full object-cover" />
                         </button>
@@ -1070,24 +1210,24 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="space-y-2">
             <span class="text-[10px] uppercase font-bold text-slate-400">Antes — Recepción (${fotosAntes.length})</span>
-            <div class="aspect-square rounded-xl overflow-hidden bg-slate-800 border border-white/10">
-              ${fotosAntes[0] ? `<img id="modAntesMain" src="${fotosAntes[0]}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-slate-500 text-xs">Sin foto inicial</div>`}
+            <div class="aspect-square rounded-xl overflow-hidden bg-slate-800 border border-white/10 relative">
+              ${fotosAntes[0] ? `<img id="modAntesMain" data-idx="0" onclick="abrirLightboxEquipo('${eq.codigo}', 'antes', Number(this.dataset.idx || 0))" src="${fotosAntes[0]}" class="w-full h-full object-cover cursor-zoom-in" />` : `<div class="w-full h-full flex items-center justify-center text-slate-500 text-xs">Sin foto inicial</div>`}
             </div>
             ${fotosAntes.length > 1 ? `
               <div class="flex gap-2">
-                ${fotosAntes.map(u => `<img src="${u}" onclick="document.getElementById('modAntesMain').src='${u}'" class="w-12 h-12 rounded-lg object-cover cursor-pointer border border-white/20 hover:border-orange-400" />`).join("")}
+                ${fotosAntes.map((u, idx) => `<img src="${u}" onclick="const m=document.getElementById('modAntesMain'); m.src='${u}'; m.dataset.idx='${idx}';" class="w-12 h-12 rounded-lg object-cover cursor-pointer border border-white/20 hover:border-orange-400" />`).join("")}
               </div>
             ` : ""}
           </div>
 
           <div class="space-y-2">
             <span class="text-[10px] uppercase font-bold text-emerald-400">Después — Refurbished (${galeriaDespues.length})</span>
-            <div class="aspect-square rounded-xl overflow-hidden bg-slate-800 border border-emerald-500/40">
-              ${galeriaDespues[0] ? `<img id="modDespuesMain" src="${galeriaDespues[0]}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-slate-500 text-xs">Sin foto</div>`}
+            <div class="aspect-square rounded-xl overflow-hidden bg-slate-800 border border-emerald-500/40 relative">
+              ${galeriaDespues[0] ? `<img id="modDespuesMain" data-idx="0" onclick="abrirLightboxEquipo('${eq.codigo}', 'despues', Number(this.dataset.idx || 0))" src="${galeriaDespues[0]}" class="w-full h-full object-cover cursor-zoom-in" />` : `<div class="w-full h-full flex items-center justify-center text-slate-500 text-xs">Sin foto</div>`}
             </div>
             ${galeriaDespues.length > 1 ? `
               <div class="flex gap-2">
-                ${galeriaDespues.map(u => `<img src="${u}" onclick="document.getElementById('modDespuesMain').src='${u}'" class="w-12 h-12 rounded-lg object-cover cursor-pointer border border-emerald-500/30 hover:border-emerald-400" />`).join("")}
+                ${galeriaDespues.map((u, idx) => `<img src="${u}" onclick="const m=document.getElementById('modDespuesMain'); m.src='${u}'; m.dataset.idx='${idx}';" class="w-12 h-12 rounded-lg object-cover cursor-pointer border border-emerald-500/30 hover:border-emerald-400" />`).join("")}
               </div>
             ` : ""}
           </div>
@@ -1206,11 +1346,11 @@
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement("canvas");
-            const scale = Math.min(1, 800 / img.width);
+            const scale = Math.min(1, 1000 / img.width);
             canvas.width = img.width * scale;
             canvas.height = img.height * scale;
             canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-            canvas.toBlob((blob) => resolve(blob), "image/jpeg", 0.75);
+            canvas.toBlob((blob) => resolve(blob), "image/jpeg", 0.8);
           };
           img.src = ev.target.result;
         };
@@ -1298,7 +1438,7 @@
       renderPreviewFotosRefurb();
     });
 
-    // --- REGISTRAR EQUIPO (SUBE HASTA 3 FOTOS + OTRO + OBSERVACIONES) ---
+    // --- REGISTRAR EQUIPO ---
     document.getElementById("formRecepcion").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("btnGuardarEquipo");
@@ -1457,7 +1597,7 @@
         return `
           <div class="bg-white rounded-2xl shadow-sm border ${alerta ? 'border-red-400 ring-2 ring-red-100' : 'border-slate-200'} overflow-hidden flex flex-col">
             <div class="h-40 bg-slate-200 relative">
-              ${fotoMostrar ? `<img src="${fotoMostrar}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-slate-400 text-3xl"><i class="fa-solid fa-box-open"></i></div>`}
+              ${fotoMostrar ? `<img onclick="abrirLightboxEquipo('${eq.codigo}', 'vitrina', 0)" src="${fotoMostrar}" class="w-full h-full object-cover cursor-zoom-in" />` : `<div class="w-full h-full flex items-center justify-center text-slate-400 text-3xl"><i class="fa-solid fa-box-open"></i></div>`}
               <span class="absolute top-2 left-2 bg-slate-900/90 text-white text-xs font-bold px-3 py-1 rounded-lg">${eq.codigo}</span>
               <span class="absolute top-2 right-2 bg-orange-500 text-white text-xs font-bold px-2.5 py-1 rounded-lg">${eq.peso_kg} kg</span>
               ${galeria.length > 1 ? `

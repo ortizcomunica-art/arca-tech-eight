@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Deposita tu Equipo | Arca Tech — Eight Academy</title>
+  <link rel="icon" type="image/png" href="./LOGO-AT.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    body { -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, sans-serif; }
+    .bg-animated-grid {
+      background-color: #090d16;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(249, 115, 22, 0.16), transparent 40%),
+        radial-gradient(circle at 80% 75%, rgba(59, 130, 246, 0.18), transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+  </style>
+</head>
+<body class="bg-animated-grid min-h-screen text-slate-800 flex items-center justify-center p-4">
+
+  <div class="w-full max-w-md my-4">
+    <!-- TARJETA PRINCIPAL DEL FORMULARIO -->
+    <div id="cardFormulario" class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+      <div class="bg-slate-900 text-white p-6 text-center space-y-2 relative">
+        <img src="./LOGO-AT.png" onerror="this.onerror=null; this.src='./LOGO-AT.PNG';" alt="Arca Tech"
+             class="w-14 h-14 object-contain rounded-2xl bg-white/10 p-2 mx-auto border border-white/15" />
+        <h1 class="text-xl font-black tracking-tight">Deposita tu Equipo</h1>
+        <p class="text-xs text-slate-300">Punto de Acopio <strong class="text-orange-400">Arca Tech</strong> — Eight Academy</p>
+      </div>
+
+      <form id="formDepositoQR" class="p-6 space-y-4">
+        <!-- Fotos -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-bold text-slate-700">1. Foto(s) del equipo (Máx. 3)</label>
+            <span id="contadorFotos" class="text-xs font-bold text-orange-600">0 / 3</span>
+          </div>
+          <div id="gridPreview" class="grid grid-cols-3 gap-2 mb-2 empty:hidden"></div>
+          <label id="btnAgregarFoto" class="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-orange-400 rounded-2xl cursor-pointer bg-orange-50/50 hover:bg-orange-50 transition">
+            <i class="fa-solid fa-camera text-xl text-orange-500 mb-1"></i>
+            <span class="text-xs font-bold text-slate-700">Toca para tomar foto</span>
+            <input type="file" id="inputFoto" accept="image/*" multiple class="hidden" />
+          </label>
+        </div>
+
+        <!-- Nombre -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">2. Tu Nombre *</label>
+          <input type="text" id="depDonante" required placeholder="Ej. Mateo Pérez"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+
+        <!-- Curso -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">3. Curso o Área *</label>
+          <select id="depCurso" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base bg-white outline-none focus:ring-2 focus:ring-orange-500">
+            <option value="" disabled selected>Selecciona tu curso o área...</option>
+            <optgroup label="Inicial / Kids">
+              <option value="Kids A">Kids A</option>
+              <option value="Kids B">Kids B</option>
+            </optgroup>
+            <optgroup label="Educación General Básica (EGB)">
+              <option value="1ro EGB A">1ro EGB A</option><option value="1ro EGB B">1ro EGB B</option><option value="1ro EGB C">1ro EGB C</option>
+              <option value="2do EGB A">2do EGB A</option><option value="2do EGB B">2do EGB B</option><option value="2do EGB C">2do EGB C</option>
+              <option value="3ro EGB A">3ro EGB A</option><option value="3ro EGB B">3ro EGB B</option><option value="3ro EGB C">3ro EGB C</option>
+              <option value="4to EGB A">4to EGB A</option><option value="4to EGB B">4to EGB B</option><option value="4to EGB C">4to EGB C</option>
+              <option value="5to EGB A">5to EGB A</option><option value="5to EGB B">5to EGB B</option><option value="5to EGB C">5to EGB C</option>
+              <option value="6to EGB A">6to EGB A</option><option value="6to EGB B">6to EGB B</option><option value="6to EGB C">6to EGB C</option>
+              <option value="7mo EGB A">7mo EGB A</option><option value="7mo EGB B">7mo EGB B</option><option value="7mo EGB C">7mo EGB C</option>
+              <option value="8vo EGB A">8vo EGB A</option><option value="8vo EGB B">8vo EGB B</option><option value="8vo EGB C">8vo EGB C</option>
+              <option value="9no EGB A">9no EGB A</option><option value="9no EGB B">9no EGB B</option><option value="9no EGB C">9no EGB C</option>
+              <option value="10mo EGB A">10mo EGB A</option><option value="10mo EGB B">10mo EGB B</option><option value="10mo EGB C">10mo EGB C</option>
+            </optgroup>
+            <optgroup label="Bachillerato General Unificado (BGU)">
+              <option value="1ro BGU A">1ro BGU A</option><option value="1ro BGU B">1ro BGU B</option><option value="1ro BGU C">1ro BGU C</option><option value="1ro BGU D">1ro BGU D</option>
+              <option value="2do BGU A">2do BGU A</option><option value="2do BGU B">2do BGU B</option><option value="2do BGU C">2do BGU C</option>
+              <option value="3ro BGU A">3ro BGU A</option><option value="3ro BGU B">3ro BGU B</option><option value="3ro BGU C">3ro BGU C</option>
+            </optgroup>
+            <optgroup label="Comunidad Institucional">
+              <option value="Docentes / Administrativo">Docentes / Administrativo</option>
+              <option value="Familia / Externo">Familia / Externo</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- Categoría -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">4. ¿Qué aparato depositas? *</label>
+          <select id="depCategoria" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base bg-white outline-none focus:ring-2 focus:ring-orange-500">
+            <option>Impresora / Escáner</option>
+            <option>Laptop</option>
+            <option>PC / Fuente</option>
+            <option>Juguete RC / Electrónico</option>
+            <option>Router / Red</option>
+            <option>Periférico / DVD</option>
+            <option value="Otro">Otro (especificar)</option>
+          </select>
+        </div>
+
+        <div id="boxOtro" class="hidden">
+          <input type="text" id="depOtroNombre" placeholder="¿Qué aparato es? Ej. Parlante, licuadora..."
+            class="w-full px-4 py-3 rounded-xl border border-orange-300 bg-orange-50 text-base outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+
+        <!-- Observaciones -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">5. Detalles u observaciones (Opcional)</label>
+          <textarea id="depObservaciones" rows="2" placeholder="Ej. No enciende, le falta el cargador..."
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+        </div>
+
+        <button type="submit" id="btnEnviar" class="w-full py-4 bg-orange-500 hover:bg-orange-600 text-white font-black text-base rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-box-open"></i> Depositar Equipo
+        </button>
+
+        <p class="text-[11px] text-center text-slate-400">
+          El peso y los puntos de tu curso se asignarán cuando el equipo de Robótica retire el artículo del colector.
+        </p>
+      </form>
+    </div>
+
+    <!-- COMPROBANTE DE ÉXITO -->
+    <div id="cardExito" class="hidden bg-white rounded-3xl shadow-2xl p-8 text-center space-y-5">
+      <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-4xl mx-auto">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <div class="space-y-1">
+        <h2 class="text-2xl font-black text-slate-900">¡Gracias por reciclar!</h2>
+        <p class="text-sm text-slate-500">Tu equipo ha sido registrado correctamente.</p>
+      </div>
+
+      <div class="bg-slate-900 text-white rounded-2xl p-4">
+        <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Tu código de seguimiento</p>
+        <p id="lblCodigoGenerado" class="text-3xl font-black text-orange-400 mt-1">EA-2026-000</p>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Deja el equipo dentro del <strong>colector común</strong>. Cuando el Departamento de Robótica lo recoja y lo pese, tu curso sumará sus kilogramos en la Arena en Vivo.
+      </p>
+
+      <div class="space-y-2 pt-2">
+        <button onclick="location.reload()" class="w-full py-3.5 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl text-sm">
+          Depositar otro equipo
+        </button>
+        <a href="./index.html" class="block w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">
+          Ver la Arena en Vivo
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://xcbpppbnyjsgcsiaihpf.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhjYnBwcGJueWpzZ2NzaWFpaHBmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNzU3MTEsImV4cCI6MjExMTc1MTcxMX0.07mh_M7deZWxKulWrIIUqN8p3Hgvjrw5Pgxb-YybKcM";
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let fotosBlobs = [];
+
+    document.getElementById("depCategoria").addEventListener("change", (e) => {
+      const box = document.getElementById("boxOtro");
+      const inp = document.getElementById("depOtroNombre");
+      if (e.target.value === "Otro") {
+        box.classList.remove("hidden");
+        inp.required = true;
+        inp.focus();
+      } else {
+        box.classList.add("hidden");
+        inp.required = false;
+        inp.value = "";
+      }
+    });
+
+    function comprimir(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const scale = Math.min(1, 1000 / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob((blob) => resolve(blob), "image/jpeg", 0.8);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPreviews() {
+      const grid = document.getElementById("gridPreview");
+      document.getElementById("contadorFotos").textContent = `${fotosBlobs.length} / 3`;
+      document.getElementById("btnAgregarFoto").classList.toggle("hidden", fotosBlobs.length >= 3);
+      grid.innerHTML = fotosBlobs.map((it, i) => `
+        <div class="relative aspect-square rounded-xl overflow-hidden border border-slate-300">
+          <img src="${it.preview}" class="w-full h-full object-cover" />
+          <button type="button" onclick="fotosBlobs.splice(${i},1); renderPreviews();"
+            class="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-600 text-white text-xs font-bold">×</button>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("inputFoto").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []).slice(0, 3 - fotosBlobs.length);
+      for (const f of files) {
+        const blob = await comprimir(f);
+        fotosBlobs.push({ blob, preview: URL.createObjectURL(blob) });
+      }
+      e.target.value = "";
+      renderPreviews();
+    });
+
+    document.getElementById("formDepositoQR").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnEnviar");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Registrando...`;
+
+      try {
+        const urls = [];
+        for (let i = 0; i < fotosBlobs.length; i++) {
+          const name = `qr_${Date.now()}_${i + 1}.jpg`;
+          const { error: upErr } = await sb.storage.from("fotos-equipos").upload(name, fotosBlobs[i].blob, { contentType: "image/jpeg" });
+          if (!upErr) {
+            const { data } = sb.storage.from("fotos-equipos").getPublicUrl(name);
+            urls.push(data.publicUrl);
+          }
+        }
+
+        const catSel = document.getElementById("depCategoria").value;
+        const categoriaFinal = catSel === "Otro" ? document.getElementById("depOtroNombre").value.trim() : catSel;
+
+        const { data: eq, error } = await sb.from("equipos").insert({
+          foto_url: urls[0] || "",
+          fotos_recepcion: urls,
+          donante_nombre: document.getElementById("depDonante").value.trim(),
+          donante_curso: document.getElementById("depCurso").value,
+          categoria: categoriaFinal,
+          observaciones_recepcion: document.getElementById("depObservaciones").value.trim(),
+          peso_kg: 0,
+          estado_inicial: "Para despiece",
+          estado_actual: "0. Por Retirar / Pesar",
+          registrado_por: "Autoservicio QR"
+        }).select().single();
+
+        if (error) throw error;
+
+        document.getElementById("lblCodigoGenerado").textContent = eq.codigo;
+        document.getElementById("cardFormulario").classList.add("hidden");
+        document.getElementById("cardExito").classList.remove("hidden");
+      } catch (err) {
+        alert("No se pudo registrar el depósito: " + err.message);
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-box-open"></i> Depositar Equipo`;
+      }
+    });
+  </script>
+</body>
+</html>

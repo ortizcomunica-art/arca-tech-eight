@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Deposita tu Equipo | Arca Tech — Eight Academy</title>
-  <link rel="icon" type="image/png" href="./LOGO-AT.png" />
+  <link rel="icon" type="image/png" href="./LOGO-R-B.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
@@ -28,13 +28,13 @@
     <div id="cardFormulario" class="bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden w-full">
       <div class="bg-slate-900 text-white px-5 py-5 text-center space-y-1.5">
         <img src="./LOGO-R-B.png" onerror="this.onerror=null; this.src='./LOGO-R-B.PNG';" alt="Arca Tech"
-             class="w-12 h-12 sm:w-30 sm:h-14 object-contain rounded-2xl bg-white/10 p-2 mx-auto border border-white/15" />
+             class="w-16 h-16 sm:w-20 sm:h-20 object-contain rounded-2xl bg-white/10 p-2 mx-auto border border-white/15" />
         <h1 class="text-xl font-black tracking-tight">Deposita tu Equipo</h1>
         <p class="text-xs text-slate-300">Punto de Acopio <strong class="text-orange-400">Arca Tech</strong> — Eight Academy</p>
       </div>
 
       <form id="formDepositoQR" class="p-4 sm:p-6 space-y-4">
-        <!-- Fotos (2 botones separados: Cámara directa y Galería) -->
+        <!-- Fotos: Cámara en vivo integrada (getUserMedia) + Galería -->
         <div>
           <div class="flex items-center justify-between mb-2">
             <label class="text-sm font-bold text-slate-700">1. Foto(s) del equipo (Máx. 3)</label>
@@ -44,12 +44,12 @@
           <div id="gridPreview" class="grid grid-cols-3 gap-2 mb-2.5 empty:hidden"></div>
 
           <div id="controlesFoto" class="grid grid-cols-2 gap-2.5">
-            <!-- Botón 1: Cámara directa (SIN multiple + CON capture="environment") -->
-            <label class="flex flex-col items-center justify-center py-4 px-2 border-2 border-dashed border-orange-400 rounded-2xl cursor-pointer bg-orange-50/70 hover:bg-orange-100 active:scale-[0.98] transition text-center">
+            <!-- Botón 1: Abre el visor de cámara en vivo (igual que en Admin) -->
+            <button type="button" id="btnAbrirCamara"
+              class="flex flex-col items-center justify-center py-4 px-2 border-2 border-dashed border-orange-400 rounded-2xl cursor-pointer bg-orange-50/70 hover:bg-orange-100 active:scale-[0.98] transition text-center">
               <i class="fa-solid fa-camera text-xl text-orange-500 mb-1"></i>
               <span class="text-xs font-extrabold text-slate-800">Tomar Foto</span>
-              <input type="file" id="inputCamara" accept="image/*" capture="environment" class="hidden" />
-            </label>
+            </button>
 
             <!-- Botón 2: Subir desde galería / carpeta -->
             <label class="flex flex-col items-center justify-center py-4 px-2 border-2 border-dashed border-blue-400 rounded-2xl cursor-pointer bg-blue-50/70 hover:bg-blue-100 active:scale-[0.98] transition text-center">
@@ -58,7 +58,7 @@
               <input type="file" id="inputGaleria" accept="image/*" multiple class="hidden" />
             </label>
           </div>
-          <p class="text-[11px] text-slate-400 mt-1.5">Puedes agregar hasta 3 fotos. En iPad, si la cámara no inicia, usa "Subir de Galería".</p>
+          <p class="text-[11px] text-slate-400 mt-1.5">Puedes agregar hasta 3 fotos usando la cámara en vivo o tu galería.</p>
         </div>
 
         <!-- Nombre -->
@@ -167,12 +167,46 @@
     </div>
   </div>
 
+  <!-- MODAL DE CÁMARA EN VIVO (FUNCIONA EN CELULAR, IPAD Y LAPTOP) -->
+  <div id="modalCamara" class="hidden fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+      <div class="flex items-center justify-between px-4 py-3 text-white border-b border-white/10">
+        <span class="text-sm font-bold flex items-center gap-2">
+          <i class="fa-solid fa-camera text-orange-400"></i> Cámara en vivo
+        </span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnCambiarCamara" title="Cambiar cámara"
+            class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">
+            <i class="fa-solid fa-rotate"></i> Girar
+          </button>
+          <button type="button" id="btnCerrarCamara"
+            class="w-8 h-8 rounded-full bg-white/10 hover:bg-red-600 text-white font-bold flex items-center justify-center">×</button>
+        </div>
+      </div>
+
+      <div class="relative bg-black aspect-[4/3] w-full flex items-center justify-center">
+        <video id="videoCamara" autoplay playsinline muted class="w-full h-full object-cover"></video>
+        <p id="estadoCamara" class="hidden absolute text-white text-xs bg-black/70 px-3 py-2 rounded-lg text-center mx-4"></p>
+      </div>
+
+      <div class="p-4 flex items-center justify-center gap-4 bg-slate-900">
+        <button type="button" id="btnCapturarFoto"
+          class="px-8 py-3.5 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white font-black rounded-full shadow-lg flex items-center gap-2 text-sm">
+          <i class="fa-solid fa-circle-dot text-lg"></i> Capturar Foto
+        </button>
+      </div>
+    </div>
+    <canvas id="canvasCaptura" class="hidden"></canvas>
+  </div>
+
   <script>
     const SUPABASE_URL = "https://xcbpppbnyjsgcsiaihpf.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhjYnBwcGJueWpzZ2NzaWFpaHBmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNzU3MTEsImV4cCI6MjExMTc1MTcxMX0.07mh_M7deZWxKulWrIIUqN8p3Hgvjrw5Pgxb-YybKcM";
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let fotosBlobs = [];
+    let streamActivo = null;
+    let modoCamara = "environment"; // "environment" (trasera) o "user" (frontal)
 
     document.getElementById("depCategoria").addEventListener("change", (e) => {
       const box = document.getElementById("boxOtro");
@@ -220,25 +254,91 @@
       `).join("");
     }
 
-    async function procesarArchivos(fileList) {
-      const files = Array.from(fileList || []).slice(0, 3 - fotosBlobs.length);
+    // --- CÁMARA EN VIVO (getUserMedia) ---
+    async function iniciarCamara() {
+      detenerCamara();
+      const video = document.getElementById("videoCamara");
+      const estado = document.getElementById("estadoCamara");
+      estado.classList.add("hidden");
+
+      try {
+        // Primero intenta con la cámara elegida (trasera en móvil/iPad)
+        streamActivo = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: modoCamara } },
+          audio: false
+        });
+      } catch (err1) {
+        try {
+          // Respaldo universal para laptops o navegadores que rechacen facingMode
+          streamActivo = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        } catch (err2) {
+          estado.textContent = "No se pudo acceder a la cámara. Verifica los permisos del navegador o usa 'Subir de Galería'.";
+          estado.classList.remove("hidden");
+          return;
+        }
+      }
+
+      video.srcObject = streamActivo;
+      await video.play().catch(() => {});
+    }
+
+    function detenerCamara() {
+      if (streamActivo) {
+        streamActivo.getTracks().forEach((t) => t.stop());
+        streamActivo = null;
+      }
+      const video = document.getElementById("videoCamara");
+      if (video) video.srcObject = null;
+    }
+
+    document.getElementById("btnAbrirCamara").addEventListener("click", () => {
+      if (fotosBlobs.length >= 3) return;
+      document.getElementById("modalCamara").classList.remove("hidden");
+      iniciarCamara();
+    });
+
+    document.getElementById("btnCerrarCamara").addEventListener("click", () => {
+      detenerCamara();
+      document.getElementById("modalCamara").classList.add("hidden");
+    });
+
+    document.getElementById("btnCambiarCamara").addEventListener("click", () => {
+      modoCamara = modoCamara === "environment" ? "user" : "environment";
+      iniciarCamara();
+    });
+
+    document.getElementById("btnCapturarFoto").addEventListener("click", () => {
+      const video = document.getElementById("videoCamara");
+      if (!video.videoWidth || !video.videoHeight) return;
+
+      const canvas = document.getElementById("canvasCaptura");
+      const scale = Math.min(1, 1000 / video.videoWidth);
+      canvas.width = video.videoWidth * scale;
+      canvas.height = video.videoHeight * scale;
+      canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      canvas.toBlob((blob) => {
+        if (blob && fotosBlobs.length < 3) {
+          fotosBlobs.push({ blob, preview: URL.createObjectURL(blob) });
+          renderPreviews();
+        }
+        detenerCamara();
+        document.getElementById("modalCamara").classList.add("hidden");
+      }, "image/jpeg", 0.8);
+    });
+
+    // --- GALERÍA ---
+    document.getElementById("inputGaleria").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []).slice(0, 3 - fotosBlobs.length);
       for (const f of files) {
         const blob = await comprimir(f);
         fotosBlobs.push({ blob, preview: URL.createObjectURL(blob) });
       }
+      e.target.value = "";
       renderPreviews();
-    }
-
-    document.getElementById("inputCamara").addEventListener("change", async (e) => {
-      await procesarArchivos(e.target.files);
-      e.target.value = "";
     });
 
-    document.getElementById("inputGaleria").addEventListener("change", async (e) => {
-      await procesarArchivos(e.target.files);
-      e.target.value = "";
-    });
-
+    // --- ENVÍO A SUPABASE ---
     document.getElementById("formDepositoQR").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("btnEnviar");

@@ -26,39 +26,35 @@
   <div class="w-full max-w-lg mx-auto">
     <!-- TARJETA PRINCIPAL DEL FORMULARIO -->
     <div id="cardFormulario" class="bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden w-full">
-      <div class="bg-slate-900 text-white px-5 py-5 text-center space-y-1.5">
-        <img src="./LOGO-R-B.png" onerror="this.onerror=null; this.src='./LOGO-R-B.PNG';" alt="Arca Tech"
-             class="w-16 h-16 sm:w-20 sm:h-20 object-contain rounded-2xl bg-white/10 p-2 mx-auto border border-white/15" />
+      <div class="bg-slate-900 text-white px-5 py-5 text-center space-y-2">
+        <!-- Contenedor rectangular/proporcional para el logo -->
+        <div class="flex items-center justify-center px-2">
+          <img src="./LOGO-R-B.png" onerror="this.onerror=null; this.src='./LOGO-R-B.PNG';" alt="Arca Tech"
+               class="h-14 sm:h-16 w-auto max-w-[240px] object-contain mx-auto" />
+        </div>
         <h1 class="text-xl font-black tracking-tight">Deposita tu Equipo</h1>
         <p class="text-xs text-slate-300">Punto de Acopio <strong class="text-orange-400">Arca Tech</strong> — Eight Academy</p>
       </div>
 
       <form id="formDepositoQR" class="p-4 sm:p-6 space-y-4">
-        <!-- Fotos: Cámara en vivo integrada (getUserMedia) + Galería -->
+        <!-- UN SOLO RECUADRO PARA TOMAR FOTO O SUBIR IMAGEN -->
         <div>
           <div class="flex items-center justify-between mb-2">
             <label class="text-sm font-bold text-slate-700">1. Foto(s) del equipo (Máx. 3)</label>
-            <span id="contadorFotos" class="text-xs font-extrabold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full">0 / 3</span>
+            <span id="contadorFotos" class="text-xs font-extrabold text-orange-600 bg-orange-50 px-2.5 py-0.5 rounded-full">0 / 3</span>
           </div>
 
           <div id="gridPreview" class="grid grid-cols-3 gap-2 mb-2.5 empty:hidden"></div>
 
-          <div id="controlesFoto" class="grid grid-cols-2 gap-2.5">
-            <!-- Botón 1: Abre el visor de cámara en vivo (igual que en Admin) -->
-            <button type="button" id="btnAbrirCamara"
-              class="flex flex-col items-center justify-center py-4 px-2 border-2 border-dashed border-orange-400 rounded-2xl cursor-pointer bg-orange-50/70 hover:bg-orange-100 active:scale-[0.98] transition text-center">
-              <i class="fa-solid fa-camera text-xl text-orange-500 mb-1"></i>
-              <span class="text-xs font-extrabold text-slate-800">Tomar Foto</span>
-            </button>
+          <button type="button" id="btnAbrirCamara"
+            class="w-full flex flex-col items-center justify-center py-5 px-4 border-2 border-dashed border-orange-400 rounded-2xl cursor-pointer bg-orange-50/70 hover:bg-orange-100 active:scale-[0.99] transition text-center gap-1">
+            <i class="fa-solid fa-camera text-2xl text-orange-500"></i>
+            <span class="text-sm font-extrabold text-slate-800">Tomar Foto o Subir Imagen</span>
+            <span class="text-[11px] text-slate-500">Abre la cámara en vivo o elige desde tu galería</span>
+          </button>
 
-            <!-- Botón 2: Subir desde galería / carpeta -->
-            <label class="flex flex-col items-center justify-center py-4 px-2 border-2 border-dashed border-blue-400 rounded-2xl cursor-pointer bg-blue-50/70 hover:bg-blue-100 active:scale-[0.98] transition text-center">
-              <i class="fa-solid fa-images text-xl text-blue-500 mb-1"></i>
-              <span class="text-xs font-extrabold text-slate-800">Subir de Galería</span>
-              <input type="file" id="inputGaleria" accept="image/*" multiple class="hidden" />
-            </label>
-          </div>
-          <p class="text-[11px] text-slate-400 mt-1.5">Puedes agregar hasta 3 fotos usando la cámara en vivo o tu galería.</p>
+          <!-- Input oculto usado por el botón de galería dentro del modal -->
+          <input type="file" id="inputGaleria" accept="image/*" multiple class="hidden" />
         </div>
 
         <!-- Nombre -->
@@ -147,9 +143,13 @@
         <p class="text-sm text-slate-500">Tu equipo ha sido registrado correctamente.</p>
       </div>
 
-      <div class="bg-slate-900 text-white rounded-2xl p-4">
+      <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-2">
         <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Tu código de seguimiento</p>
-        <p id="lblCodigoGenerado" class="text-3xl font-black text-orange-400 mt-1">EA-2026-000</p>
+        <p id="lblCodigoGenerado" class="text-3xl font-black text-orange-400">EA-2026-000</p>
+        <button type="button" id="btnCopiarCodigo"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-slate-200 transition">
+          <i class="fa-regular fa-copy"></i> Copiar código
+        </button>
       </div>
 
       <p class="text-xs text-slate-600 leading-relaxed">
@@ -157,7 +157,7 @@
       </p>
 
       <div class="space-y-2 pt-2">
-        <button onclick="location.reload()" class="w-full py-3.5 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl text-sm">
+        <button onclick="depositarOtro()" class="w-full py-3.5 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl text-sm">
           Depositar otro equipo
         </button>
         <a href="./index.html" class="block w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">
@@ -167,12 +167,12 @@
     </div>
   </div>
 
-  <!-- MODAL DE CÁMARA EN VIVO (FUNCIONA EN CELULAR, IPAD Y LAPTOP) -->
+  <!-- MODAL DE CÁMARA EN VIVO + GALERÍA -->
   <div id="modalCamara" class="hidden fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center p-4">
     <div class="w-full max-w-lg bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-white/10">
       <div class="flex items-center justify-between px-4 py-3 text-white border-b border-white/10">
         <span class="text-sm font-bold flex items-center gap-2">
-          <i class="fa-solid fa-camera text-orange-400"></i> Cámara en vivo
+          <i class="fa-solid fa-camera text-orange-400"></i> Foto del equipo
         </span>
         <div class="flex items-center gap-2">
           <button type="button" id="btnCambiarCamara" title="Cambiar cámara"
@@ -186,13 +186,17 @@
 
       <div class="relative bg-black aspect-[4/3] w-full flex items-center justify-center">
         <video id="videoCamara" autoplay playsinline muted class="w-full h-full object-cover"></video>
-        <p id="estadoCamara" class="hidden absolute text-white text-xs bg-black/70 px-3 py-2 rounded-lg text-center mx-4"></p>
+        <p id="estadoCamara" class="hidden absolute text-white text-xs bg-black/75 px-4 py-2.5 rounded-xl text-center mx-4"></p>
       </div>
 
-      <div class="p-4 flex items-center justify-center gap-4 bg-slate-900">
+      <div class="p-4 flex items-center justify-between gap-3 bg-slate-900">
+        <label for="inputGaleria"
+          class="flex-1 py-3 px-3 bg-white/10 hover:bg-white/20 text-white font-bold rounded-full text-xs text-center cursor-pointer flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-images text-blue-400"></i> Subir de Galería
+        </label>
         <button type="button" id="btnCapturarFoto"
-          class="px-8 py-3.5 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white font-black rounded-full shadow-lg flex items-center gap-2 text-sm">
-          <i class="fa-solid fa-circle-dot text-lg"></i> Capturar Foto
+          class="flex-1 py-3 px-3 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white font-black rounded-full shadow-lg flex items-center justify-center gap-2 text-xs transition">
+          <i class="fa-solid fa-circle-dot text-base"></i> Capturar Foto
         </button>
       </div>
     </div>
@@ -206,7 +210,7 @@
 
     let fotosBlobs = [];
     let streamActivo = null;
-    let modoCamara = "environment"; // "environment" (trasera) o "user" (frontal)
+    let modoCamara = "environment";
 
     document.getElementById("depCategoria").addEventListener("change", (e) => {
       const box = document.getElementById("boxOtro");
@@ -244,7 +248,7 @@
     function renderPreviews() {
       const grid = document.getElementById("gridPreview");
       document.getElementById("contadorFotos").textContent = `${fotosBlobs.length} / 3`;
-      document.getElementById("controlesFoto").classList.toggle("hidden", fotosBlobs.length >= 3);
+      document.getElementById("btnAbrirCamara").classList.toggle("hidden", fotosBlobs.length >= 3);
       grid.innerHTML = fotosBlobs.map((it, i) => `
         <div class="relative aspect-square rounded-xl overflow-hidden border border-slate-300 bg-slate-100">
           <img src="${it.preview}" class="w-full h-full object-cover" />
@@ -254,7 +258,7 @@
       `).join("");
     }
 
-    // --- CÁMARA EN VIVO (getUserMedia) ---
+    // --- CÁMARA EN VIVO ---
     async function iniciarCamara() {
       detenerCamara();
       const video = document.getElementById("videoCamara");
@@ -262,17 +266,15 @@
       estado.classList.add("hidden");
 
       try {
-        // Primero intenta con la cámara elegida (trasera en móvil/iPad)
         streamActivo = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: { ideal: modoCamara } },
           audio: false
         });
-      } catch (err1) {
+      } catch {
         try {
-          // Respaldo universal para laptops o navegadores que rechacen facingMode
           streamActivo = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-        } catch (err2) {
-          estado.textContent = "No se pudo acceder a la cámara. Verifica los permisos del navegador o usa 'Subir de Galería'.";
+        } catch {
+          estado.textContent = "Cámara no disponible. Usa el botón 'Subir de Galería' aquí abajo.";
           estado.classList.remove("hidden");
           return;
         }
@@ -336,11 +338,45 @@
       }
       e.target.value = "";
       renderPreviews();
+      detenerCamara();
+      document.getElementById("modalCamara").classList.add("hidden");
     });
+
+    // --- COPIAR CÓDIGO ---
+    document.getElementById("btnCopiarCodigo").addEventListener("click", () => {
+      const code = document.getElementById("lblCodigoGenerado").textContent.trim();
+      navigator.clipboard?.writeText(code);
+      const btn = document.getElementById("btnCopiarCodigo");
+      btn.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> ¡Copiado!`;
+      setTimeout(() => {
+        btn.innerHTML = `<i class="fa-regular fa-copy"></i> Copiar código`;
+      }, 2000);
+    });
+
+    // --- DEPOSITAR OTRO (MANTIENE NOMBRE Y CURSO) ---
+    function depositarOtro() {
+      fotosBlobs = [];
+      renderPreviews();
+      document.getElementById("depObservaciones").value = "";
+      document.getElementById("depOtroNombre").value = "";
+      document.getElementById("boxOtro").classList.add("hidden");
+      document.getElementById("depCategoria").selectedIndex = 0;
+      const btn = document.getElementById("btnEnviar");
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-box-open"></i> Depositar Equipo`;
+      document.getElementById("cardExito").classList.add("hidden");
+      document.getElementById("cardFormulario").classList.remove("hidden");
+    }
 
     // --- ENVÍO A SUPABASE ---
     document.getElementById("formDepositoQR").addEventListener("submit", async (e) => {
       e.preventDefault();
+
+      if (fotosBlobs.length === 0) {
+        const seguir = confirm("No has agregado ninguna foto del equipo. ¿Deseas registrarlo de todos modos?");
+        if (!seguir) return;
+      }
+
       const btn = document.getElementById("btnEnviar");
       btn.disabled = true;
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Registrando...`;

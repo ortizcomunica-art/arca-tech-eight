@@ -21,43 +21,56 @@
     }
   </style>
 </head>
-<body class="bg-animated-grid min-h-screen text-slate-800 flex items-center justify-center p-4">
+<body class="bg-animated-grid min-h-dvh text-slate-800 sm:flex sm:items-center sm:justify-center p-2 sm:p-6">
 
-  <div class="w-full max-w-md my-4">
+  <div class="w-full max-w-lg mx-auto">
     <!-- TARJETA PRINCIPAL DEL FORMULARIO -->
-    <div id="cardFormulario" class="bg-white rounded-3xl shadow-2xl overflow-hidden">
-      <div class="bg-slate-900 text-white p-6 text-center space-y-2 relative">
+    <div id="cardFormulario" class="bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden w-full">
+      <div class="bg-slate-900 text-white px-5 py-5 text-center space-y-1.5">
         <img src="./LOGO-AT.png" onerror="this.onerror=null; this.src='./LOGO-AT.PNG';" alt="Arca Tech"
-             class="w-14 h-14 object-contain rounded-2xl bg-white/10 p-2 mx-auto border border-white/15" />
+             class="w-12 h-12 sm:w-14 sm:h-14 object-contain rounded-2xl bg-white/10 p-2 mx-auto border border-white/15" />
         <h1 class="text-xl font-black tracking-tight">Deposita tu Equipo</h1>
         <p class="text-xs text-slate-300">Punto de Acopio <strong class="text-orange-400">Arca Tech</strong> — Eight Academy</p>
       </div>
 
-      <form id="formDepositoQR" class="p-6 space-y-4">
-        <!-- Fotos -->
+      <form id="formDepositoQR" class="p-4 sm:p-6 space-y-4">
+        <!-- Fotos (2 botones separados: Cámara directa y Galería) -->
         <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label class="text-xs font-bold text-slate-700">1. Foto(s) del equipo (Máx. 3)</label>
-            <span id="contadorFotos" class="text-xs font-bold text-orange-600">0 / 3</span>
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-sm font-bold text-slate-700">1. Foto(s) del equipo (Máx. 3)</label>
+            <span id="contadorFotos" class="text-xs font-extrabold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full">0 / 3</span>
           </div>
-          <div id="gridPreview" class="grid grid-cols-3 gap-2 mb-2 empty:hidden"></div>
-          <label id="btnAgregarFoto" class="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-orange-400 rounded-2xl cursor-pointer bg-orange-50/50 hover:bg-orange-50 transition">
-            <i class="fa-solid fa-camera text-xl text-orange-500 mb-1"></i>
-            <span class="text-xs font-bold text-slate-700">Toca para tomar foto</span>
-            <input type="file" id="inputFoto" accept="image/*" multiple class="hidden" />
-          </label>
+
+          <div id="gridPreview" class="grid grid-cols-3 gap-2 mb-2.5 empty:hidden"></div>
+
+          <div id="controlesFoto" class="grid grid-cols-2 gap-2.5">
+            <!-- Botón 1: Cámara directa (SIN multiple + CON capture="environment") -->
+            <label class="flex flex-col items-center justify-center py-4 px-2 border-2 border-dashed border-orange-400 rounded-2xl cursor-pointer bg-orange-50/70 hover:bg-orange-100 active:scale-[0.98] transition text-center">
+              <i class="fa-solid fa-camera text-xl text-orange-500 mb-1"></i>
+              <span class="text-xs font-extrabold text-slate-800">Tomar Foto</span>
+              <input type="file" id="inputCamara" accept="image/*" capture="environment" class="hidden" />
+            </label>
+
+            <!-- Botón 2: Subir desde galería / carpeta -->
+            <label class="flex flex-col items-center justify-center py-4 px-2 border-2 border-dashed border-blue-400 rounded-2xl cursor-pointer bg-blue-50/70 hover:bg-blue-100 active:scale-[0.98] transition text-center">
+              <i class="fa-solid fa-images text-xl text-blue-500 mb-1"></i>
+              <span class="text-xs font-extrabold text-slate-800">Subir de Galería</span>
+              <input type="file" id="inputGaleria" accept="image/*" multiple class="hidden" />
+            </label>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1.5">Puedes agregar hasta 3 fotos. En iPad, si la cámara no inicia, usa "Subir de Galería".</p>
         </div>
 
         <!-- Nombre -->
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">2. Tu Nombre *</label>
+          <label class="block text-sm font-bold text-slate-700 mb-1">2. Tu Nombre *</label>
           <input type="text" id="depDonante" required placeholder="Ej. Mateo Pérez"
             class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base outline-none focus:ring-2 focus:ring-orange-500" />
         </div>
 
         <!-- Curso -->
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">3. Curso o Área *</label>
+          <label class="block text-sm font-bold text-slate-700 mb-1">3. Curso o Área *</label>
           <select id="depCurso" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base bg-white outline-none focus:ring-2 focus:ring-orange-500">
             <option value="" disabled selected>Selecciona tu curso o área...</option>
             <optgroup label="Inicial / Kids">
@@ -90,7 +103,7 @@
 
         <!-- Categoría -->
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">4. ¿Qué aparato depositas? *</label>
+          <label class="block text-sm font-bold text-slate-700 mb-1">4. ¿Qué aparato depositas? *</label>
           <select id="depCategoria" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base bg-white outline-none focus:ring-2 focus:ring-orange-500">
             <option>Impresora / Escáner</option>
             <option>Laptop</option>
@@ -109,9 +122,9 @@
 
         <!-- Observaciones -->
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">5. Detalles u observaciones (Opcional)</label>
+          <label class="block text-sm font-bold text-slate-700 mb-1">5. Detalles u observaciones (Opcional)</label>
           <textarea id="depObservaciones" rows="2" placeholder="Ej. No enciende, le falta el cargador..."
-            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base outline-none focus:ring-2 focus:ring-orange-500"></textarea>
         </div>
 
         <button type="submit" id="btnEnviar" class="w-full py-4 bg-orange-500 hover:bg-orange-600 text-white font-black text-base rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
@@ -125,7 +138,7 @@
     </div>
 
     <!-- COMPROBANTE DE ÉXITO -->
-    <div id="cardExito" class="hidden bg-white rounded-3xl shadow-2xl p-8 text-center space-y-5">
+    <div id="cardExito" class="hidden bg-white rounded-2xl sm:rounded-3xl shadow-2xl p-6 sm:p-8 text-center space-y-5">
       <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-4xl mx-auto">
         <i class="fa-solid fa-circle-check"></i>
       </div>
@@ -197,24 +210,33 @@
     function renderPreviews() {
       const grid = document.getElementById("gridPreview");
       document.getElementById("contadorFotos").textContent = `${fotosBlobs.length} / 3`;
-      document.getElementById("btnAgregarFoto").classList.toggle("hidden", fotosBlobs.length >= 3);
+      document.getElementById("controlesFoto").classList.toggle("hidden", fotosBlobs.length >= 3);
       grid.innerHTML = fotosBlobs.map((it, i) => `
-        <div class="relative aspect-square rounded-xl overflow-hidden border border-slate-300">
+        <div class="relative aspect-square rounded-xl overflow-hidden border border-slate-300 bg-slate-100">
           <img src="${it.preview}" class="w-full h-full object-cover" />
           <button type="button" onclick="fotosBlobs.splice(${i},1); renderPreviews();"
-            class="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-600 text-white text-xs font-bold">×</button>
+            class="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center shadow">×</button>
         </div>
       `).join("");
     }
 
-    document.getElementById("inputFoto").addEventListener("change", async (e) => {
-      const files = Array.from(e.target.files || []).slice(0, 3 - fotosBlobs.length);
+    async function procesarArchivos(fileList) {
+      const files = Array.from(fileList || []).slice(0, 3 - fotosBlobs.length);
       for (const f of files) {
         const blob = await comprimir(f);
         fotosBlobs.push({ blob, preview: URL.createObjectURL(blob) });
       }
-      e.target.value = "";
       renderPreviews();
+    }
+
+    document.getElementById("inputCamara").addEventListener("change", async (e) => {
+      await procesarArchivos(e.target.files);
+      e.target.value = "";
+    });
+
+    document.getElementById("inputGaleria").addEventListener("change", async (e) => {
+      await procesarArchivos(e.target.files);
+      e.target.value = "";
     });
 
     document.getElementById("formDepositoQR").addEventListener("submit", async (e) => {
